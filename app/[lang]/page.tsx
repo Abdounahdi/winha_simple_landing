@@ -3,10 +3,12 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Stats } from "@/components/Stats";
 import { HowItWorks } from "@/components/HowItWorks";
+import { FindMatch } from "@/components/FindMatch";
 import { Trust } from "@/components/Trust";
 import { Reasons } from "@/components/Reasons";
 import { Feature } from "@/components/Feature";
 import { Faq } from "@/components/Faq";
+import { Showcase } from "@/components/Showcase";
 import { Cta } from "@/components/Cta";
 import { Footer } from "@/components/Footer";
 import { Intro } from "@/components/Intro";
@@ -54,9 +56,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <Hero t={t.hero} buy={t.nav.buy} />
         <Stats t={t.stats} />
         <HowItWorks t={t.how} />
+        <FindMatch t={t.play} lang={lang} />
         <Trust t={t.trust} />
         <Reasons t={t.reasons} />
         <Feature t={t.feature} />
+        <Showcase t={t.showcase} lang={lang} />
         <Faq t={t.faq} />
         <Cta t={t.cta} buy={t.nav.buy} how={t.hero.how} />
       </main>

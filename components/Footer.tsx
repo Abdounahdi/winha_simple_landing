@@ -6,9 +6,10 @@ import { Newsletter } from "./Newsletter";
 import { images } from "@/lib/images";
 import styles from "./Footer.module.scss";
 
-type Props = { t: Dictionary["footer"]; navLinks: string[] };
+// `home` is "" on the home page and "/en" (etc.) on other pages.
+type Props = { t: Dictionary["footer"]; navLinks: string[]; home?: string };
 
-export function Footer({ t, navLinks }: Props) {
+export function Footer({ t, navLinks, home = "" }: Props) {
   const year = new Date().getFullYear();
 
   return (
@@ -16,7 +17,7 @@ export function Footer({ t, navLinks }: Props) {
       <div className={styles.panel}>
         <div className={styles.grid}>
           <div className={styles.brand}>
-            <a href="#top" className={styles.brandLink} aria-label={t.backToTop}>
+            <a href={home || "#top"} className={styles.brandLink} aria-label={t.backToTop}>
               <Image src={images.logo} alt="" width={72} height={72} className={styles.logo} />
               <span className={styles.wordmark}>
                 Winha
@@ -39,15 +40,15 @@ export function Footer({ t, navLinks }: Props) {
             <h3 className={styles.heading}>{t.explore}</h3>
             <ul className={styles.links}>
               <li>
-                <a href="#top">{t.home}</a>
+                <a href={home || "#top"}>{t.home}</a>
               </li>
               {navHrefs.map((href, i) => (
                 <li key={href}>
-                  <a href={href}>{navLinks[i]}</a>
+                  <a href={home + href}>{navLinks[i]}</a>
                 </li>
               ))}
               <li>
-                <a href={site.buyUrl}>{t.shop}</a>
+                <a href={home + site.buyUrl}>{t.shop}</a>
               </li>
             </ul>
           </nav>

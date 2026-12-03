@@ -15,6 +15,7 @@ import reasonGamenight from "@/public/images/reason-gamenight.jpg";
 import logo from "@/public/images/logo-512.jpg";
 import mascot from "@/public/images/mascot.png";
 import mascotTight from "@/public/images/mascot-tight.png"; // trimmed, for centering in the intro
+import mascotWondering from "@/public/images/mascot-wondering.png"; // cut out, for the symbols page
 
 export const images = {
   heroProduct,
@@ -25,4 +26,5 @@ export const images = {
   logo,
   mascot,
   mascotTight,
+  mascotWondering,
 };

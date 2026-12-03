@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { locales, localeMeta, type Locale } from "@/lib/i18n/config";
 import styles from "./LanguageDropdown.module.scss";
 
-type Props = { current: Locale; label: string; className?: string };
+type Props = { current: Locale; label: string; className?: string; subpath?: string };
 
 // Compact language picker for the mobile navbar: a round button showing the
 // current language that opens a small list. Links are always in the HTML.
-export function LanguageDropdown({ current, label, className }: Props) {
+export function LanguageDropdown({ current, label, className, subpath = "" }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -44,7 +44,7 @@ export function LanguageDropdown({ current, label, className }: Props) {
         {locales.map((l) => (
           <li key={l}>
             <a
-              href={`/${l}`}
+              href={`/${l}${subpath}`}
               hrefLang={l}
               lang={l}
               aria-current={l === current ? "page" : undefined}

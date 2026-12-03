@@ -6,16 +6,18 @@ type Props = {
   label: string;
   className?: string;
   onNavigate?: () => void;
+  /** Keep the visitor on the same page when switching language, e.g. "/symboles". */
+  subpath?: string;
 };
 
 // Plain links (not a JS dropdown) so every language version is crawlable.
-export function LanguageSwitcher({ current, label, className, onNavigate }: Props) {
+export function LanguageSwitcher({ current, label, className, onNavigate, subpath = "" }: Props) {
   return (
     <div className={`${styles.switcher} ${className ?? ""}`} role="group" aria-label={label}>
       {locales.map((l) => (
         <a
           key={l}
-          href={`/${l}`}
+          href={`/${l}${subpath}`}
           hrefLang={l}
           lang={l}
           title={localeMeta[l].name}

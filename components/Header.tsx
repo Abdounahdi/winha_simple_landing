@@ -11,9 +11,11 @@ import { LanguageDropdown } from "./LanguageDropdown";
 import { images } from "@/lib/images";
 import styles from "./Header.module.scss";
 
-type Props = { t: Dictionary["nav"]; lang: Locale };
+// `subpath` is set on pages other than home (e.g. "/symboles"), so the
+// section links point back to the home page instead of a missing anchor.
+type Props = { t: Dictionary["nav"]; lang: Locale; subpath?: string };
 
-export function Header({ t, lang }: Props) {
+export function Header({ t, lang, subpath = "" }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -33,11 +35,12 @@ export function Header({ t, lang }: Props) {
   }, [open]);
 
   const close = () => setOpen(false);
+  const home = subpath ? `/${lang}` : "";
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={styles.bar}>
-        <a href="#top" className={styles.brand} aria-label={t.home}>
+        <a href={subpath ? `/${lang}` : "#top"} className={styles.brand} aria-label={t.home}>
           <Image src={images.logo} alt="" width={44} height={44} className={styles.logo} priority />
           <span className={styles.wordmark}>
             Winha<span lang="ar" dir="rtl">{site.arabicName}</span>
@@ -48,13 +51,13 @@ export function Header({ t, lang }: Props) {
           <ul>
             {navHrefs.map((href, i) => (
               <li key={href}>
-                <a href={href} onClick={close}>
+                <a href={home + href} onClick={close}>
                   {t.links[i]}
                 </a>
               </li>
             ))}
             <li className={styles.menuCta}>
-              <a href={site.buyUrl} className="btn btn--primary" onClick={close}>
+              <a href={home + site.buyUrl} className="btn btn--primary" onClick={close}>
                 <Icon name="cart" />
                 {t.buy}
               </a>
@@ -63,9 +66,9 @@ export function Header({ t, lang }: Props) {
         </nav>
 
         <div className={styles.actions}>
-          <LanguageSwitcher current={lang} label={t.language} className={styles.barLang} />
-          <LanguageDropdown current={lang} label={t.language} className={styles.mobileLang} />
-          <a href={site.buyUrl} className={`btn btn--primary btn--sm ${styles.barCta}`}>
+          <LanguageSwitcher current={lang} label={t.language} className={styles.barLang} subpath={subpath} />
+          <LanguageDropdown current={lang} label={t.language} className={styles.mobileLang} subpath={subpath} />
+          <a href={home + site.buyUrl} className={`btn btn--primary btn--sm ${styles.barCta}`}>
             <Icon name="cart" />
             {t.buy}
           </a>

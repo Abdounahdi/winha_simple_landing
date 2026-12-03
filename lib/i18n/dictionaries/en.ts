@@ -27,6 +27,7 @@ const en = {
     ],
     lead: "Every two cards share exactly one symbol. Spot it first, shout it out, and win the card — with 57 hand-drawn symbols straight from Tunisian everyday life.",
     how: "How ?",
+    try: "Try it!",
     imageAlt: "Winha card game box, open tin of cards and three round symbol cards",
   },
   stats: {
@@ -57,6 +58,21 @@ const en = {
         alt: "A young woman laughing and holding up a winning Winha card with friends",
       },
     ],
+  },
+  play: {
+    eyebrow: "Try it right now",
+    title: "Find the match",
+    body: "Two real cards from the deck. One symbol is on both. Tap it.",
+    start: "Deal me in",
+    next: "Next pair",
+    found: "Winha! {name} it is.",
+    wrong: "Nope, that's only on one card.",
+    score: "Found",
+    time: "Last find",
+    seconds: "{n}s",
+    best: "Best",
+    cardA: "Left card",
+    cardB: "Right card",
   },
   trust: {
     title: "Loved by families, cafés & game nights across Tunisia",
@@ -96,6 +112,23 @@ const en = {
     title: "Sharp eyes. Fast hands. Loud laughs.",
     text: "Winha turns any table into an arena. Grandparents vs. grandkids, cousins vs. cousins — everyone has the same chance when the cards hit the table.",
     alt: "Several hands racing to grab the same Winha card in the middle of the table",
+  },
+  showcase: {
+    eyebrow: "The cast",
+    title: "57 symbols. You already know them all.",
+    body: "Hover or tap one to see what it's called. Stuck at the table? The full list lives on the Symbols page.",
+    cta: "Browse all 57 symbols",
+  },
+  symbols: {
+    metaTitle: "All 57 Winha symbols — names in Arabic, French & English",
+    metaDescription:
+      "Can't name that symbol mid-game? Every Winha symbol, from the chéchia to the Nokia 3310, in Tunisian Arabic, French and English.",
+    eyebrow: "Symbol guide",
+    title: "What's that thing called?",
+    intro: "Every Winha symbol with its name in Tunisian Arabic, French and English. Tap a card to flip it.",
+    flip: "Show names for {name}",
+    flipBack: "Show the picture of {name}",
+    back: "Back to home",
   },
   faq: {
     title: "Questions? We've got answers.",

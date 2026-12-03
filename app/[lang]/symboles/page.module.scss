@@ -1,0 +1,172 @@
+@use "../../../styles/abstracts" as *;
+
+.head {
+  position: relative;
+  padding-block: 30px 44px;
+  @include bleed(20px);
+  overflow: hidden;
+  @include panel($blue);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    @include tile-pattern(0.1);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  @include up($bp-md) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 48px;
+    padding-block: 40px 64px;
+    @include bleed(56px);
+  }
+}
+
+.copy {
+  z-index: 1;
+}
+
+// Wondering mascot. On phones it hides behind the text in the corner and
+// fades into the panel; from tablet up it sits in a cream disc next to the copy.
+.mascot {
+  position: absolute;
+  z-index: 0;
+  inset-inline-end: -40px;
+  bottom: -22px;
+  width: 165px;
+  pointer-events: none;
+  // fade toward the text and the bottom edge
+  mask-image: linear-gradient(to left, #000 35%, transparent 90%), linear-gradient(to top, transparent 0, #000 30%);
+  mask-composite: intersect;
+  opacity: 0.75;
+
+  [dir="rtl"] & {
+    mask-image: linear-gradient(to right, #000 35%, transparent 90%), linear-gradient(to top, transparent 0, #000 30%);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 100%;
+    animation: ponder 5s ease-in-out infinite;
+  }
+
+  @include up($bp-md) {
+    position: relative;
+    inset: auto;
+    width: clamp(260px, 26vw, 340px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: $cream;
+    box-shadow:
+      0 0 0 4px $navy,
+      0 10px 0 $navy;
+    // Safari drops overflow clipping on rounded boxes during transforms without this
+    isolation: isolate;
+    mask-image: none;
+    opacity: 1;
+
+    [dir="rtl"] & {
+      mask-image: none;
+    }
+
+    img {
+      position: absolute;
+      left: 47%;
+      bottom: -14%;
+      width: 72%;
+      translate: -50% 0;
+    }
+  }
+}
+
+@keyframes ponder {
+  50% {
+    rotate: -3deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot img {
+    animation: none;
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: rgba($white, 0.85);
+  transition: color 0.2s;
+  @include focus-ring;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s;
+
+    [dir="rtl"] & {
+      transform: scaleX(-1);
+    }
+  }
+
+  &:hover {
+    color: $yellow;
+
+    svg {
+      translate: -3px 0;
+    }
+  }
+}
+
+.eyebrow {
+  display: table;
+  margin-bottom: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: $yellow;
+  color: $navy;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 0.95rem;
+  transform: rotate(-2deg);
+}
+
+.title {
+  max-width: 16ch;
+  @include display(2.2rem, 3.8rem);
+}
+
+.intro {
+  margin-top: 16px;
+  max-width: 44ch;
+  font-size: 1.05rem;
+  color: rgba($white, 0.9);
+
+  @include down($bp-md) {
+    max-width: 78%;
+  }
+}
+
+.board {
+  padding-block: 40px 56px;
+  @include bleed(16px);
+  @include panel($cream, $navy);
+
+  @include up($bp-md) {
+    padding-block: 64px 80px;
+    @include bleed(48px);
+  }
+}
