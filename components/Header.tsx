@@ -18,13 +18,36 @@ type Props = { t: Dictionary["nav"]; lang: Locale; subpath?: string };
 export function Header({ t, lang, subpath = "" }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   // Full section width at the top of the page, compact pill once scrolling.
+  // Slides away while scrolling down and comes back as soon as you scroll up.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    let lastY = window.scrollY;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      setScrolled(y > 8);
+      if (y < 120) setHidden(false);
+      else if (delta > 6) setHidden(true);
+      else if (delta < -6) setHidden(false);
+      // small jitters (and iOS bounce) shouldn't toggle it
+      if (Math.abs(delta) > 6 || y < 120) lastY = y;
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -38,7 +61,7 @@ export function Header({ t, lang, subpath = "" }: Props) {
   const home = subpath ? `/${lang}` : "";
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${hidden && !open ? styles.hidden : ""}`}>
       <div className={styles.bar}>
         <a href={subpath ? `/${lang}` : "#top"} className={styles.brand} aria-label={t.home}>
           <Image src={images.logo} alt="" width={44} height={44} className={styles.logo} priority />
