@@ -113,6 +113,23 @@ const en = {
     text: "Winha turns any table into an arena. Grandparents vs. grandkids, cousins vs. cousins — everyone has the same chance when the cards hit the table.",
     alt: "Several hands racing to grab the same Winha card in the middle of the table",
   },
+  showcase: {
+    eyebrow: "The cast",
+    title: "57 symbols. You already know them all.",
+    body: "Hover or tap one to see what it's called. Stuck at the table? The full list lives on the Symbols page.",
+    cta: "Browse all 57 symbols",
+  },
+  symbols: {
+    metaTitle: "All 57 Winha symbols — names in Arabic, French & English",
+    metaDescription:
+      "Can't name that symbol mid-game? Every Winha symbol, from the chéchia to the Nokia 3310, in Tunisian Arabic, French and English.",
+    eyebrow: "Symbol guide",
+    title: "What's that thing called?",
+    intro: "Every Winha symbol with its name in Tunisian Arabic, French and English. Tap a card to flip it.",
+    flip: "Show names for {name}",
+    flipBack: "Show the picture of {name}",
+    back: "Back to home",
+  },
   faq: {
     title: "Questions? We've got answers.",
     items: [

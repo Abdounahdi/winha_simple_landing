@@ -1,0 +1,92 @@
+@use "../../../styles/abstracts" as *;
+
+.head {
+  position: relative;
+  padding-block: 112px 44px;
+  @include bleed(20px);
+  overflow: hidden;
+  @include panel($blue);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    @include tile-pattern(0.1);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  @include up($bp-md) {
+    padding-block: 140px 64px;
+    @include bleed(56px);
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: rgba($white, 0.85);
+  transition: color 0.2s;
+  @include focus-ring;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s;
+
+    [dir="rtl"] & {
+      transform: scaleX(-1);
+    }
+  }
+
+  &:hover {
+    color: $yellow;
+
+    svg {
+      translate: -3px 0;
+    }
+  }
+}
+
+.eyebrow {
+  display: table;
+  margin-bottom: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: $yellow;
+  color: $navy;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 0.95rem;
+  transform: rotate(-2deg);
+}
+
+.title {
+  max-width: 16ch;
+  @include display(2.2rem, 3.8rem);
+}
+
+.intro {
+  margin-top: 16px;
+  max-width: 44ch;
+  font-size: 1.05rem;
+  color: rgba($white, 0.9);
+}
+
+.board {
+  padding-block: 40px 56px;
+  @include bleed(16px);
+  @include panel($cream, $navy);
+
+  @include up($bp-md) {
+    padding-block: 64px 80px;
+    @include bleed(48px);
+  }
+}

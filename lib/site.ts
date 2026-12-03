@@ -10,6 +10,7 @@ export const site = {
   buyUrl: "#buy", // [placeholder] link to shop / checkout
   howUrl: "#how-to-play",
   playUrl: "#find-the-match",
+  symbolsPath: "/symboles",
   email: "hello@winha.example.com", // [placeholder]
 };
 

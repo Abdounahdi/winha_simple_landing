@@ -107,6 +107,23 @@ const fr: Dictionary = {
     text: "Winha transforme chaque table en arène. Grands-parents contre petits-enfants, cousins contre cousins — tout le monde a sa chance quand les cartes tombent.",
     alt: "Plusieurs mains se précipitant sur la même carte Winha au centre de la table",
   },
+  showcase: {
+    eyebrow: "Le casting",
+    title: "57 symboles. Tu les connais déjà tous.",
+    body: "Survole ou touche un symbole pour voir son nom. Bloqué en pleine partie ? La liste complète est sur la page Symboles.",
+    cta: "Voir les 57 symboles",
+  },
+  symbols: {
+    metaTitle: "Les 57 symboles de Winha — noms en arabe, français et anglais",
+    metaDescription:
+      "Tu ne sais plus comment s'appelle ce symbole en pleine partie ? Tous les symboles de Winha, de la chéchia au Nokia 3310, en derja, en français et en anglais.",
+    eyebrow: "Guide des symboles",
+    title: "Comment ça s'appelle, déjà ?",
+    intro: "Chaque symbole de Winha avec son nom en derja, en français et en anglais. Touche une carte pour la retourner.",
+    flip: "Afficher les noms de : {name}",
+    flipBack: "Afficher l'image de : {name}",
+    back: "Retour à l'accueil",
+  },
   faq: {
     title: "Des questions ? On a les réponses.",
     items: [
