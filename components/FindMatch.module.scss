@@ -1,0 +1,259 @@
+@use "../styles/abstracts" as *;
+
+$snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "copy"
+    "table"
+    "controls";
+  gap: 28px;
+  padding-block: 44px 36px;
+  @include bleed(20px);
+  overflow: hidden;
+  @include panel($sky, $navy);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    @include tile-pattern(0.22);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "copy table"
+      "controls table";
+    column-gap: clamp(32px, 5vw, 72px);
+    row-gap: 32px;
+    padding-block: 72px;
+    @include bleed(56px);
+  }
+}
+
+.copy {
+  grid-area: copy;
+  align-self: end;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: $navy;
+  color: $yellow;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 0.95rem;
+  transform: rotate(-2deg);
+}
+
+.title {
+  color: $blue-deep;
+  @include display(2rem, 3.2rem);
+}
+
+.body {
+  margin-top: 14px;
+  max-width: 34ch;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+// ─── The table with two cards ───────────────────────────────────────
+.table,
+.deck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  // card art is never mirrored, so keep the table LTR in Arabic too
+  direction: ltr;
+}
+
+.table {
+  grid-area: table;
+  width: min(100%, 560px);
+  justify-self: center;
+  padding: 4% 2% 8%;
+}
+
+.deck {
+  grid-column: 1 / -1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  @include focus-ring;
+
+  @media (hover: hover) {
+    &:hover .slotA {
+      rotate: -10deg;
+    }
+
+    &:hover .slotB {
+      rotate: 9deg;
+    }
+  }
+}
+
+.slot,
+.back {
+  animation: deal 0.55s $snap both;
+}
+
+.slotA {
+  rotate: -6deg;
+  z-index: 1;
+}
+
+.slotB {
+  rotate: 5deg;
+  margin-left: -6%;
+  translate: 0 8%;
+  animation-delay: 0.08s;
+}
+
+.back {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px $navy,
+    0 10px 0 -2px rgba($navy, 0.35);
+  transition: rotate 0.35s $snap;
+}
+
+// ─── Score and actions ──────────────────────────────────────────────
+.controls {
+  grid-area: controls;
+  align-self: start;
+  display: grid;
+  gap: 20px;
+}
+
+.score {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+
+  div {
+    display: grid;
+    justify-items: center;
+    flex: 1;
+    max-width: 104px;
+    padding: 8px 10px;
+    border-radius: $radius-sm;
+    background: $white;
+    color: $navy;
+    box-shadow: 0 4px 0 rgba($navy, 0.18);
+  }
+
+  dt {
+    font-size: 0.78rem;
+    font-weight: 500;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0;
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+}
+
+.actions {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+// "Next pair" while a round is live: quieter than the yellow deal button.
+.next {
+  background: $navy;
+  color: $white;
+
+  &:hover {
+    background: $blue-deep;
+  }
+}
+
+.message {
+  min-height: 1.6em;
+  font-weight: 500;
+
+  &[data-good] {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: $blue-deep;
+  }
+}
+
+@include down($bp-md) {
+  .copy {
+    text-align: center;
+  }
+
+  .body {
+    margin-inline: auto;
+  }
+
+  .table {
+    padding: 2% 0 6%;
+  }
+
+  // tighter tilt so the cards stay inside narrow screens
+  .slotA {
+    rotate: -4deg;
+  }
+
+  .slotB {
+    rotate: 3deg;
+    margin-left: -4%;
+    translate: 0 6%;
+  }
+
+  .score {
+    justify-content: center;
+
+    div {
+      max-width: none;
+    }
+  }
+
+  .actions {
+    justify-items: center;
+    text-align: center;
+
+    :global(.btn) {
+      width: min(100%, 360px);
+    }
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) rotate(-30deg) scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot,
+  .back {
+    animation: none;
+  }
+}

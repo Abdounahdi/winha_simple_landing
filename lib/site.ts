@@ -9,6 +9,7 @@ export const site = {
   price: "[XX] TND", // [placeholder]
   buyUrl: "#buy", // [placeholder] link to shop / checkout
   howUrl: "#how-to-play",
+  playUrl: "#find-the-match",
   email: "hello@winha.example.com", // [placeholder]
 };
 

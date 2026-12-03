@@ -11,3 +11,8 @@ export const localeMeta: Record<Locale, { label: string; name: string; dir: "ltr
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
+
+// Fill "{name}"-style placeholders in a dictionary string.
+export function fmt(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
+}
