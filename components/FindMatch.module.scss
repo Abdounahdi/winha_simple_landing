@@ -28,11 +28,11 @@ $snap: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   @include up($bp-md) {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.5fr);
     grid-template-areas:
       "copy table"
       "controls table";
-    column-gap: clamp(32px, 5vw, 72px);
+    column-gap: clamp(24px, 4vw, 56px);
     row-gap: 32px;
     padding-block: 72px;
     @include bleed(56px);
@@ -81,7 +81,7 @@ $snap: cubic-bezier(0.34, 1.56, 0.64, 1);
 
 .table {
   grid-area: table;
-  width: min(100%, 560px);
+  width: min(100%, 820px);
   justify-self: center;
   padding: 4% 2% 8%;
 }

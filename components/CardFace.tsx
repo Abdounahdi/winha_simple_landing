@@ -35,7 +35,7 @@ export function CardFace({ card, onPick, label, highlight, wrong, disabled }: Pr
             ["--rot" as string]: `${p.rot}deg`,
           }}
         >
-          <Image src={`/symbols/${p.s}.webp`} alt="" fill sizes="(max-width: 600px) 60px, 110px" draggable={false} />
+          <Image src={`/symbols/${p.s}.webp`} alt="" fill sizes="(max-width: 600px) 80px, 140px" draggable={false} />
         </button>
       ))}
       {ring && (
