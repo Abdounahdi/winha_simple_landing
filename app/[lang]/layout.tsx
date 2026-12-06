@@ -75,6 +75,8 @@ export default async function RootLayout({ children, params }: Params & { childr
     <html
       lang={lang}
       dir={localeMeta[lang].dir}
+      // lets Next.js turn off smooth scrolling while changing pages, so a new page opens at the top
+      data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning // the intro script adds a class before React loads
     >
