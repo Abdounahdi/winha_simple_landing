@@ -10,6 +10,7 @@ import { images } from "@/lib/images";
 import { AreaChart, Bars, Donut, Sparkline } from "./charts";
 import { useT } from "./I18n";
 import { AIcon, type AdminIconName } from "./icons";
+import { LoadError } from "./LoadError";
 import { CountUp } from "./motion";
 import ui from "./ui.module.scss";
 import styles from "./Dashboard.module.scss";
@@ -30,21 +31,30 @@ export function Dashboard({ name }: { name: string }) {
   const { t, f } = useT();
   const [hello, setHello] = useState<"hello" | ReturnType<typeof greeting>>("hello");
   const [metric, setMetric] = useState<"revenue" | "orders">("revenue");
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => setHello(greeting()), []);
 
   useEffect(() => {
     let live = true;
     setLoading(true);
-    getDashboard(range).then((d) => {
-      if (!live) return;
-      setData(d);
-      setLoading(false);
-    });
+    setFailed(false);
+    getDashboard(range)
+      .then((d) => {
+        if (!live) return;
+        setData(d);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!live) return;
+        setFailed(true);
+        setLoading(false);
+      });
     return () => {
       live = false;
     };
-  }, [range]);
+  }, [range, attempt]);
 
   const today = new Date().toLocaleDateString(f.locale, { weekday: "long", day: "numeric", month: "long" });
 
@@ -72,7 +82,9 @@ export function Dashboard({ name }: { name: string }) {
         </div>
       </div>
 
-      {!data ? (
+      {failed && !data ? (
+        <LoadError onRetry={() => setAttempt((a) => a + 1)} />
+      ) : !data ? (
         <DashboardSkeleton />
       ) : (
         <div className={styles.grid} data-refreshing={loading || undefined} aria-busy={loading}>

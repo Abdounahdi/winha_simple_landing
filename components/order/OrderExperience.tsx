@@ -3,16 +3,18 @@
 import { useState } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import type { PlacedOrder } from "@/lib/order";
-import { site } from "@/lib/site";
+import type { StoreInfo } from "@/lib/supabase/public";
+import Image from "next/image";
+import { images } from "@/lib/images";
 import { Confirmation } from "./Confirmation";
 import { Gallery } from "./Gallery";
 import { OrderForm } from "./OrderForm";
 import styles from "./OrderExperience.module.scss";
 
-type Props = { t: Dictionary["order"]; lang: Locale };
+type Props = { t: Dictionary["order"]; lang: Locale; store: StoreInfo };
 
 // The order page: product + form, swapped for the confirmation once placed.
-export function OrderExperience({ t, lang }: Props) {
+export function OrderExperience({ t, lang, store }: Props) {
   const [placed, setPlaced] = useState<PlacedOrder | null>(null);
   // Bumped on "place another order" so the form starts fresh.
   const [round, setRound] = useState(0);
@@ -46,7 +48,7 @@ export function OrderExperience({ t, lang }: Props) {
                   <p className={styles.tagline}>{t.productTagline}</p>
                 </div>
                 <p className={styles.price}>
-                  <strong>{site.unitPrice}</strong>
+                  <strong>{store.price}</strong>
                   <span>{t.currency}</span>
                 </p>
               </div>
@@ -74,7 +76,26 @@ export function OrderExperience({ t, lang }: Props) {
           </aside>
 
           <div className={styles.formPanel}>
-            <OrderForm key={round} t={t} lang={lang} onPlaced={setPlaced} />
+            {store.available ? (
+              <OrderForm
+                key={round}
+                t={t}
+                lang={lang}
+                prices={store}
+                maxQuantity={Math.max(1, store.maxQuantity)}
+                onPlaced={setPlaced}
+              />
+            ) : (
+              // off sale or out of stock: say so instead of a form that can't succeed
+              <div className={styles.unavailable} role="status">
+                <Image src={images.mascotWondering} alt="" width={140} height={140} />
+                <h2>{t.unavailableTitle}</h2>
+                <p>{t.unavailableText}</p>
+                <a href={`/${lang}`} className="btn btn--primary">
+                  {t.backHome}
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
