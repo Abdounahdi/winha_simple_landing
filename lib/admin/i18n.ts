@@ -26,6 +26,10 @@ const en = {
     loadFailedText: "Check your connection and try again.",
     retry: "Try again",
     saveFailed: "Couldn't save. Try again.",
+    demo: "Demo data",
+    demoShort: "Demo",
+    demoBanner: "You're looking at made-up orders. Nothing here is real, and changes aren't saved.",
+    demoOff: "Turn off",
   },
   login: {
     title: "Sign in",
@@ -251,6 +255,10 @@ const fr: AdminDict = {
     loadFailedText: "Vérifie ta connexion et réessaie.",
     retry: "Réessayer",
     saveFailed: "Impossible d'enregistrer. Réessaie.",
+    demo: "Données de démo",
+    demoShort: "Démo",
+    demoBanner: "Ce sont des commandes inventées. Rien n'est réel, et les modifications ne sont pas enregistrées.",
+    demoOff: "Désactiver",
   },
   login: {
     title: "Connexion",

@@ -2,9 +2,10 @@
 // in ./actions (which do the real work against Supabase, as the signed-in admin).
 
 import * as actions from "./actions";
+import * as demo from "./demo";
 
 export * from "./types";
-import type { AdminOrder, OrderStatus } from "./types";
+import type { AdminOrder, OrderStatus, ProductInfo, Range, StoreSettings } from "./types";
 
 // Lets the shell (sidebar badge) react when orders change.
 const listeners = new Set<() => void>();
@@ -15,17 +16,34 @@ export function subscribe(fn: () => void) {
   };
 }
 
-export const getDashboard = actions.getDashboard;
-export const getOrders = actions.getOrders;
-export const getCustomers = actions.getCustomers;
-export const getProduct = actions.getProduct;
-export const saveProduct = actions.saveProduct;
-export const getSettings = actions.getSettings;
-export const saveSettings = actions.saveSettings;
-export const getNewOrdersCount = actions.getNewOrdersCount;
+// ─── Demo mode ──────────────────────────────────────────────────────
+// A per-browser switch to preview the backoffice with generated data.
+// Off by default; while on, nothing is read from or written to Supabase.
+
+// Kept in a cookie so the server can hand the choice to the first render
+// (no flash of real data before demo data, or the other way round).
+export const DEMO_COOKIE = "winha_admin_demo";
+let demoOn = false;
+
+/** Sets which source the data functions use. `remember` also saves the choice for a year. */
+export function setDataSource(on: boolean, remember = false) {
+  demoOn = on;
+  if (remember) document.cookie = `${DEMO_COOKIE}=${on ? 1 : 0}; path=/admin; max-age=31536000; samesite=lax`;
+}
+
+const source = () => (demoOn ? demo : actions);
+
+export const getDashboard = (range: Range) => source().getDashboard(range);
+export const getOrders = () => source().getOrders();
+export const getCustomers = () => source().getCustomers();
+export const getProduct = () => source().getProduct();
+export const saveProduct = (patch: Partial<ProductInfo>) => source().saveProduct(patch);
+export const getSettings = () => source().getSettings();
+export const saveSettings = (patch: Partial<StoreSettings>) => source().saveSettings(patch);
+export const getNewOrdersCount = () => source().getNewOrdersCount();
 
 export async function updateOrderStatus(id: string, status: OrderStatus): Promise<AdminOrder> {
-  const order = await actions.updateOrderStatus(id, status);
+  const order = await source().updateOrderStatus(id, status);
   listeners.forEach((fn) => fn());
   return order;
 }
