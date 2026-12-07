@@ -1,0 +1,345 @@
+@use "../../styles/abstracts" as *;
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$line: rgba($navy, 0.07);
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+// status tabs scroll sideways on phones instead of wrapping
+.tabs {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+  margin-inline: -16px;
+  padding: 2px 16px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include up($bp-md) {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 8px 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: $white;
+  box-shadow: 0 0 0 1px $line;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba($navy, 0.7);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+  @include focus-ring;
+
+  &:hover {
+    color: $navy;
+    box-shadow: 0 0 0 1px rgba($navy, 0.18);
+  }
+
+  &[aria-selected="true"] {
+    background: $navy;
+    color: $white;
+    box-shadow: none;
+  }
+}
+
+.tabCount {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 24px;
+  padding-inline: 7px;
+  border-radius: 8px;
+  background: #eef1f8;
+  color: $navy;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background-color 0.25s;
+
+  &[data-hot] {
+    background: $yellow;
+  }
+
+  [aria-selected="true"] & {
+    background: rgba($white, 0.15);
+    color: $yellow;
+  }
+}
+
+.search {
+  flex: 1 1 260px;
+  max-width: 360px;
+
+  @include down($bp-sm) {
+    max-width: none;
+  }
+}
+
+.list {
+  padding: 6px;
+
+  @include up($bp-sm) {
+    padding: 8px;
+  }
+}
+
+// ─── Table (tablet and up) ──────────────────────────────────────────
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.92rem;
+
+  @include down($bp-md) {
+    display: none;
+  }
+
+  th {
+    padding: 12px 14px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: start;
+    color: rgba($navy, 0.5);
+    border-bottom: 1px solid $line;
+  }
+
+  td {
+    padding: 12px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid $line;
+    transition: background-color 0.2s;
+
+    small {
+      display: block;
+      margin-top: 1px;
+      font-size: 0.8rem;
+      color: rgba($navy, 0.5);
+    }
+
+    strong {
+      font-weight: 500;
+    }
+  }
+
+  tbody tr {
+    cursor: pointer;
+    animation: row-in 0.4s $ease both;
+    animation-delay: calc(var(--i) * 25ms);
+
+    &:hover td,
+    &[data-active] td {
+      background: #f6f8fd;
+    }
+
+    &:last-child td {
+      border-bottom: 0;
+    }
+
+    td:first-child {
+      border-radius: 12px 0 0 12px;
+    }
+
+    td:last-child {
+      border-radius: 0 12px 12px 0;
+    }
+  }
+}
+
+.num {
+  text-align: end !important;
+  white-space: nowrap;
+}
+
+.rowLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  color: $blue;
+  cursor: pointer;
+  border-radius: 4px;
+  @include focus-ring;
+}
+
+.quick {
+  width: 1%;
+  white-space: nowrap;
+  text-align: end;
+
+  // only shout on hover, so a long list stays calm
+  button {
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+
+  tr:hover & button,
+  button:focus-visible {
+    opacity: 1;
+  }
+}
+
+// ─── Cards (phones) ─────────────────────────────────────────────────
+.cards {
+  display: grid;
+  gap: 2px;
+
+  @include up($bp-md) {
+    display: none;
+  }
+
+  li {
+    animation: row-in 0.4s $ease both;
+    animation-delay: calc(var(--i) * 30ms);
+
+    & + li {
+      border-top: 1px solid $line;
+    }
+  }
+}
+
+.cardBtn {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  width: 100%;
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  @include focus-ring;
+
+  &:active {
+    background: #f4f6fc;
+  }
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+
+  strong {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    flex: none;
+    font-weight: 700;
+  }
+}
+
+.cardMeta {
+  font-size: 0.82rem;
+  color: rgba($navy, 0.55);
+}
+
+// ─── Pager ──────────────────────────────────────────────────────────
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px 6px;
+  border-top: 1px solid $line;
+  font-size: 0.88rem;
+  color: rgba($navy, 0.6);
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button {
+    padding: 0 8px;
+  }
+}
+
+.pageNum {
+  min-width: 56px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+// ─── Loading ────────────────────────────────────────────────────────
+.skeleton {
+  display: grid;
+  padding: 6px;
+}
+
+.skRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 8px;
+
+  & + & {
+    border-top: 1px solid $line;
+  }
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba($navy, 0.2);
+  border-top-color: $navy;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr,
+  .cards li {
+    animation: none;
+  }
+}

@@ -1,0 +1,503 @@
+@use "../../styles/abstracts" as *;
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$line: rgba($navy, 0.08);
+
+.backdrop {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: rgba($navy, 0.4);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+
+  &[data-open] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.panel {
+  position: fixed;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  box-shadow: -30px 0 60px -30px rgba($navy, 0.5);
+  visibility: hidden;
+  transition:
+    transform 0.45s $ease,
+    visibility 0.45s;
+
+  &[data-open] {
+    transform: none;
+    visibility: visible;
+  }
+
+  // desktop: from the right
+  @include up($bp-md) {
+    inset-block: 12px;
+    inset-inline-end: 12px;
+    width: min(460px, calc(100vw - 24px));
+    border-radius: 24px;
+    transform: translateX(calc(100% + 24px));
+  }
+
+  // phones: a sheet from the bottom
+  @include down($bp-md) {
+    inset-inline: 0;
+    bottom: 0;
+    max-height: 92svh;
+    border-radius: 24px 24px 0 0;
+    transform: translateY(100%);
+  }
+}
+
+.head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 14px 22px;
+  border-bottom: 1px solid $line;
+
+  > div {
+    flex: 1;
+  }
+}
+
+.grip {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba($navy, 0.15);
+  translate: -50% 0;
+
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
+.id {
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.when {
+  font-size: 0.85rem;
+  color: rgba($navy, 0.55);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: #f2f4fa;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  @include focus-ring;
+
+  &:hover {
+    background: #e6e9f3;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+  padding: 20px 22px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  > * {
+    animation: rise 0.45s $ease both;
+  }
+
+  @for $i from 1 through 6 {
+    > :nth-child(#{$i}) {
+      animation-delay: #{0.08s + $i * 0.05s};
+    }
+  }
+}
+
+// ─── Progress steps ─────────────────────────────────────────────────
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-top: 2px;
+
+  // the track behind the dots, and its filled part
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 12.5%;
+    height: 4px;
+    border-radius: 4px;
+  }
+
+  &::before {
+    right: 12.5%;
+    background: #eef1f8;
+  }
+
+  &::after {
+    width: calc(75% * var(--p));
+    background: $blue;
+    transform-origin: left;
+    animation: grow 0.8s $ease 0.25s both;
+  }
+
+  li {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba($navy, 0.45);
+    text-align: center;
+  }
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: $white;
+    box-shadow: inset 0 0 0 2px #dfe3ee;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition:
+      background-color 0.4s,
+      box-shadow 0.4s,
+      color 0.4s;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 3;
+    }
+  }
+
+  li[data-done] {
+    color: $navy;
+
+    span {
+      background: $blue;
+      color: $white;
+      box-shadow: none;
+    }
+  }
+
+  li[data-current] span {
+    background: $yellow;
+    color: $navy;
+    box-shadow: 0 0 0 5px rgba($yellow, 0.3);
+  }
+}
+
+.cancelled {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fde4e4;
+  color: #b3161f;
+  font-weight: 500;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// ─── Blocks ─────────────────────────────────────────────────────────
+.block {
+  h3 {
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba($navy, 0.5);
+  }
+}
+
+.name {
+  margin-bottom: 10px;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.1;
+}
+
+.contact {
+  display: flex;
+  gap: 8px;
+
+  a {
+    flex: 1;
+    min-height: 48px;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  button {
+    min-height: 48px;
+    padding: 0 14px;
+  }
+}
+
+.mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: $blue;
+  word-break: break-all;
+
+  svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 14px;
+  background: #f4f6fc;
+
+  > svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: $blue;
+  }
+
+  p {
+    flex: 1;
+    line-height: 1.45;
+  }
+}
+
+.note {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff6d6;
+  font-size: 0.9rem;
+
+  b {
+    font-weight: 500;
+  }
+}
+
+.lines {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  dt {
+    color: rgba($navy, 0.7);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+.total {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 2px dashed rgba($navy, 0.15);
+
+  dt,
+  dd {
+    color: $navy !important;
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.15rem;
+  }
+}
+
+.history {
+  display: grid;
+  gap: 10px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $blue;
+
+    &[data-tone="yellow"] {
+      background: $yellow-deep;
+    }
+    &[data-tone="sky"] {
+      background: $sky;
+    }
+    &[data-tone="green"] {
+      background: #1a9c5b;
+    }
+    &[data-tone="red"] {
+      background: $red;
+    }
+  }
+
+  span {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  time {
+    font-size: 0.82rem;
+    color: rgba($navy, 0.5);
+  }
+}
+
+// ─── Footer actions ─────────────────────────────────────────────────
+.foot {
+  display: flex;
+  gap: 10px;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid $line;
+
+  @include up($bp-md) {
+    padding-bottom: 16px;
+  }
+}
+
+.nextBtn {
+  flex: 1;
+  min-height: 50px;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.02rem;
+}
+
+.cancelBtn {
+  min-height: 50px;
+  color: #b3161f;
+}
+
+.sure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  animation: rise 0.3s $ease both;
+
+  span {
+    flex: 1 1 100%;
+    font-weight: 500;
+
+    @include up($bp-sm) {
+      flex: 1;
+    }
+  }
+
+  button {
+    flex: 1;
+    min-height: 46px;
+
+    @include up($bp-sm) {
+      flex: none;
+    }
+  }
+}
+
+.danger {
+  background: $red;
+  color: $white;
+
+  &:hover:not(:disabled) {
+    background: #b81d26;
+  }
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba($navy, 0.25);
+  border-top-color: $navy;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .backdrop {
+    transition: none;
+  }
+
+  .body > *,
+  .steps::after,
+  .sure {
+    animation: none;
+  }
+}

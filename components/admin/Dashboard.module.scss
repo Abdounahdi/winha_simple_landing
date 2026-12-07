@@ -1,0 +1,456 @@
+@use "../../styles/abstracts" as *;
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+.hello {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.helloMascot {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: $cream;
+  box-shadow: 0 0 0 3px $yellow;
+  animation: wave 1.2s ease 0.4s both;
+
+  @include down($bp-sm) {
+    display: none;
+  }
+}
+
+// ─── Layout ─────────────────────────────────────────────────────────
+.grid {
+  display: grid;
+  gap: 16px;
+  transition: opacity 0.3s;
+
+  &[data-refreshing] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  @include up($bp-lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.action,
+.skAction,
+.kpis,
+.chart {
+  @include up($bp-lg) {
+    grid-column: 1 / -1;
+  }
+}
+
+.chart {
+  @include up($bp-lg) {
+    grid-column: span 2;
+  }
+}
+
+.recent {
+  @include up($bp-md) {
+    grid-row: span 1;
+  }
+}
+
+// ─── Needs-action banner ────────────────────────────────────────────
+.action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: $yellow;
+  color: $navy;
+  box-shadow: 0 4px 0 $yellow-deep;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  @include focus-ring;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 $yellow-deep;
+  }
+}
+
+.skAction {
+  height: 72px;
+  border-radius: 20px;
+}
+
+.actionIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: $navy;
+  color: $yellow;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    animation: ring 2.4s ease 1s infinite;
+  }
+}
+
+.actionText {
+  display: grid;
+  flex: 1;
+  line-height: 1.3;
+
+  strong {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  span {
+    font-size: 0.88rem;
+    opacity: 0.75;
+  }
+}
+
+.actionGo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: $navy;
+  color: $yellow;
+  font-weight: 500;
+  font-size: 0.88rem;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @include down($bp-sm) {
+    display: none;
+  }
+}
+
+// ─── KPI cards ──────────────────────────────────────────────────────
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @include up($bp-lg) {
+    gap: 20px;
+  }
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+
+  @include up($bp-sm) {
+    padding: 20px;
+  }
+}
+
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpiIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eef1fb;
+  color: $blue;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 8px 3px 5px;
+  border-radius: 99px;
+  background: #fde4e4;
+  color: #b3161f;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  svg {
+    width: 13px;
+    height: 13px;
+    stroke-width: 2.6;
+  }
+
+  &[data-up] {
+    background: #ddf5e7;
+    color: #137a45;
+  }
+}
+
+.kpiLabel {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: rgba($navy, 0.6);
+
+  small {
+    font-size: 0.78rem;
+    opacity: 0.8;
+
+    @include down($bp-sm) {
+      display: none;
+    }
+  }
+}
+
+.kpiValue {
+  margin: 2px 0 12px;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.kpi > :last-child {
+  margin-top: auto;
+}
+
+// ─── Recent orders ──────────────────────────────────────────────────
+.recentList {
+  display: grid;
+  margin: -6px -10px;
+
+  li {
+    animation: rise 0.45s $ease both;
+    animation-delay: calc(0.35s + var(--i) * 60ms);
+  }
+}
+
+.recentRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background-color 0.2s;
+  @include focus-ring;
+
+  &:hover {
+    background: #f4f6fc;
+  }
+}
+
+.recentWho {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+
+  strong {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span {
+    font-size: 0.8rem;
+    color: rgba($navy, 0.55);
+  }
+}
+
+.recentEnd {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  flex: none;
+
+  b {
+    font-weight: 500;
+    font-size: 0.92rem;
+  }
+}
+
+// ─── Stock ──────────────────────────────────────────────────────────
+.stock {
+  display: flex;
+  flex-direction: column;
+
+  &[data-low] {
+    box-shadow:
+      0 0 0 2px rgba($red, 0.35),
+      0 12px 30px -22px rgba($navy, 0.35);
+  }
+}
+
+.stockValue {
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+
+  > span:last-child {
+    font-family: $font-body;
+    font-weight: 400;
+    font-size: 1rem;
+    color: rgba($navy, 0.55);
+  }
+}
+
+.meter {
+  position: relative;
+  height: 12px;
+  margin: 16px 0 12px;
+  border-radius: 99px;
+  background: #eef1f8;
+
+  div {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, $yellow, #1a9c5b);
+    transform-origin: left;
+    animation: grow 1.2s $ease 0.4s both;
+
+    .stock[data-low] & {
+      background: linear-gradient(90deg, $red, $yellow);
+    }
+  }
+
+  // the low-stock line
+  i {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    border-radius: 2px;
+    background: rgba($navy, 0.4);
+  }
+}
+
+.stockNote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: rgba($navy, 0.7);
+
+  svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.restock {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: $cream;
+  box-shadow: inset 0 0 0 2px rgba($yellow-deep, 0.35);
+
+  > span {
+    font-size: 0.86rem;
+    color: rgba($navy, 0.7);
+  }
+
+  strong {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+}
+
+.stock a {
+  margin-top: auto;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes wave {
+  0% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: -10deg;
+  }
+  50% {
+    rotate: 8deg;
+  }
+  75% {
+    rotate: -4deg;
+  }
+}
+
+@keyframes ring {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  65%,
+  75%,
+  85% {
+    rotate: -14deg;
+  }
+  70%,
+  80%,
+  90% {
+    rotate: 14deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helloMascot,
+  .actionIcon svg,
+  .recentList li,
+  .meter div {
+    animation: none;
+  }
+}
