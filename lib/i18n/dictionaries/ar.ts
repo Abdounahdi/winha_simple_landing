@@ -216,7 +216,7 @@ const ar: Dictionary = {
     },
     confirm: {
       eyebrow: "الطلبية تبعثت",
-      title: "وينها! راهي في الثنية.",
+      title: "وينها!  في الثنية.",
       thanks: "يعيشك {name}! طلبيتك وصلتنا.",
       callNote: "باش نكلموك على {phone} نأكدو معاك قبل ما نبعثوها.",
       number: "رقم الطلبية",

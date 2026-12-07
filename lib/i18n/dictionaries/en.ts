@@ -224,7 +224,7 @@ const en = {
     confirm: {
       eyebrow: "Order placed",
       title: "Winha! It's on its way.",
-      thanks: "Thank you, {name}! Your order is in.",
+      thanks: "Thank you, {name}!",
       callNote: "We'll call you on {phone} to confirm before we ship.",
       number: "Order number",
       items: "{n} × Winha",
