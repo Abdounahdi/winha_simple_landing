@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { type Dictionary, type Locale } from "@/lib/i18n";
 import { GOVERNORATES } from "@/lib/governorates";
+import { images } from "@/lib/images";
 import {
   clampQuantity,
   emptyOrder,
@@ -91,12 +93,7 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
 
   const errorText = (f: OrderField) => {
     const error = visibleError(f);
-    return error ? (
-      <p id={id(`${f}-error`)} className={styles.error}>
-        <ErrorIcon />
-        {t.errors[error]}
-      </p>
-    ) : null;
+    return <Reveal id={id(`${f}-error`)} className={styles.error} message={error ? t.errors[error] : null} />;
   };
 
   return (
@@ -104,7 +101,17 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
       <fieldset className={styles.fields} disabled={placing}>
         {/* 1 · Quantity */}
         <Step n={1} title={t.steps.quantity}>
+          {/* A cart line: what you're buying on one side, how many on the other. */}
           <div className={styles.quantityRow}>
+            <div className={styles.item}>
+              <Image src={images.gallery[3]} alt="" placeholder="blur" width={56} height={56} className={styles.itemThumb} />
+              <p className={styles.itemText}>
+                <strong>{lang === "ar" ? site.arabicName : site.name}</strong>
+                <span>
+                  {money(site.unitPrice)} {t.each}
+                </span>
+              </p>
+            </div>
             <div className={styles.stepper} role="group" aria-label={t.quantity}>
               <button
                 type="button"
@@ -130,9 +137,6 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
                 </svg>
               </button>
             </div>
-            <p className={styles.unit}>
-              <strong>{money(site.unitPrice)}</strong> {t.each}
-            </p>
           </div>
         </Step>
 
@@ -268,28 +272,15 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
         </dl>
       </div>
 
-      <div aria-live="assertive">
-        {attempted && hasErrors && (
-          <p className={styles.alert}>
-            <ErrorIcon />
-            {t.errorSummary}
-          </p>
-        )}
-        {status === "failed" && (
-          <p className={styles.alert}>
-            <ErrorIcon />
-            {t.failed}
-          </p>
-        )}
+      <div aria-live="assertive" className={styles.alerts}>
+        <Reveal className={styles.alert} message={attempted && hasErrors ? t.errorSummary : null} />
+        <Reveal className={styles.alert} message={status === "failed" ? t.failed : null} />
       </div>
 
-      {/* On phones this bar sticks to the bottom of the screen while you fill the form. */}
+      {/* On phones this bar sticks to the bottom of the screen while you fill the form.
+          The total rides inside the button so there's one clear thing to tap. */}
       <div className={styles.submitBar}>
-        <div className={styles.barTotal} aria-hidden="true">
-          <span>{t.total}</span>
-          <strong>{money(price.total)}</strong>
-        </div>
-        <button type="submit" className={`btn btn--primary ${styles.submit}`} disabled={placing}>
+        <button type="submit" className={`btn btn--primary ${styles.submit}`} data-placing={placing || undefined} disabled={placing}>
           {placing ? (
             <>
               <span className={styles.spinner} aria-hidden="true" />
@@ -297,10 +288,13 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
             </>
           ) : (
             <>
-              {t.submit}
-              <svg className={styles.arrow} viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 12h15M13 6l6 6-6 6" />
-              </svg>
+              <span className={styles.submitLabel}>
+                {t.submit}
+                <svg className={styles.arrow} viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 12h15M13 6l6 6-6 6" />
+                </svg>
+              </span>
+              <span className={styles.submitPrice}>{money(price.total)}</span>
             </>
           )}
         </button>
@@ -328,6 +322,28 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
       </h2>
       <div className={styles.stepBody}>{children}</div>
     </section>
+  );
+}
+
+/**
+ * An error line that fades and slides open, and closes the same way instead of
+ * vanishing. It keeps showing the last message while it closes.
+ */
+function Reveal({ id, className, message }: { id?: string; className: string; message: string | null }) {
+  const [shown, setShown] = useState(message);
+  if (message && message !== shown) setShown(message);
+
+  return (
+    <div className={styles.reveal} data-open={message ? true : undefined} aria-hidden={message ? undefined : true}>
+      <div className={styles.revealInner}>
+        {shown && (
+          <p id={message ? id : undefined} className={className}>
+            <ErrorIcon />
+            {shown}
+          </p>
+        )}
+      </div>
+    </div>
   );
 }
 

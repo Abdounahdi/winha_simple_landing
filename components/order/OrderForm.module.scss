@@ -98,9 +98,9 @@ $error: #c81e28;
   font-size: 1rem; // 16px keeps iOS from zooming in on focus
   line-height: 1.3;
   transition:
-    border-color 0.15s,
-    background-color 0.15s,
-    box-shadow 0.15s;
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.2s ease;
   -webkit-appearance: none;
   appearance: none;
 
@@ -142,7 +142,33 @@ $error: #c81e28;
   font-size: 0.86rem;
   font-weight: 500;
   color: $error;
-  animation: error-in 0.25s ease both;
+}
+
+// Open/close wrapper for error lines: height, opacity and a small slide, all 0.3s.
+// The field's 6px gap is pulled back while closed so nothing jumps.
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -6px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    grid-template-rows 0.3s ease-in-out,
+    margin 0.3s ease-in-out,
+    opacity 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+
+  &[data-open] {
+    grid-template-rows: 1fr;
+    margin-top: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.revealInner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .errorIcon {
@@ -154,13 +180,6 @@ $error: #c81e28;
   stroke: currentColor;
   stroke-width: 2.2;
   stroke-linecap: round;
-}
-
-@keyframes error-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
 }
 
 // +216 prefix glued to the phone input
@@ -213,82 +232,114 @@ $error: #c81e28;
   }
 }
 
-// ─── Quantity ───────────────────────────────────────────────────────
+// ─── Quantity (cart line) ───────────────────────────────────────────
 .quantityRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  padding: 10px 10px 10px 10px;
+  border-radius: 18px;
+  background: $field-bg;
+  box-shadow: inset 0 0 0 1px $field-line;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.itemThumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px $navy;
+}
+
+.itemText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.2;
+
+  strong {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: $navy;
+  }
+
+  span {
+    font-size: 0.9rem;
+    color: rgba($navy, 0.65);
+    white-space: nowrap;
+  }
 }
 
 .stepper {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  flex: none;
+  gap: 2px;
   padding: 4px;
   border-radius: 999px;
-  background: $field-bg;
-  box-shadow: inset 0 0 0 1px $field-line;
+  background: $white;
+  box-shadow: 0 0 0 1px $field-line;
   direction: ltr;
 
   button {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: $white;
-    color: $navy;
+    background: $navy;
+    color: $yellow;
     cursor: pointer;
-    box-shadow: 0 2px 0 rgba($navy, 0.15);
     transition:
       transform 0.12s,
-      background-color 0.15s;
+      background-color 0.15s,
+      color 0.15s;
     touch-action: manipulation;
     @include focus-ring;
 
     svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 2.6;
+      stroke-width: 2.8;
       stroke-linecap: round;
     }
 
     &:hover:not(:disabled) {
       background: $yellow;
+      color: $navy;
     }
 
     &:active:not(:disabled) {
-      transform: scale(0.92);
+      transform: scale(0.9);
     }
 
     &:disabled {
-      opacity: 0.35;
+      background: $field-bg;
+      color: rgba($navy, 0.35);
       cursor: not-allowed;
     }
   }
 
   output {
-    min-width: 44px;
+    min-width: 36px;
     text-align: center;
     font-family: $font-display;
     font-weight: 800;
-    font-size: 1.4rem;
-  }
-}
-
-.unit {
-  font-size: 0.95rem;
-  color: rgba($navy, 0.7);
-
-  strong {
-    font-family: $font-display;
-    font-size: 1.2rem;
-    color: $navy;
+    font-size: 1.25rem;
   }
 }
 
@@ -417,29 +468,62 @@ $error: #c81e28;
   color: $error;
   font-weight: 500;
   font-size: 0.92rem;
-  animation: error-in 0.25s ease both;
+}
+
+// the form's 20px gap would leave holes when both alerts are closed
+.alerts {
+  display: grid;
+  margin-block: -10px;
+
+  .reveal {
+    margin-top: 0;
+  }
+
+  .reveal[data-open] {
+    margin-block: 10px;
+  }
 }
 
 // ─── Submit ─────────────────────────────────────────────────────────
 .submitBar {
   display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.barTotal {
-  display: none;
 }
 
 .submit {
   flex: 1;
-  min-height: 58px;
+  justify-content: space-between;
+  min-height: 60px;
+  padding-inline: 24px 8px;
   font-size: 1.08rem;
+
+  &[data-placing] {
+    justify-content: center;
+    padding-inline: 24px;
+  }
 
   &:disabled {
     cursor: progress;
     transform: none;
   }
+}
+
+.submitLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+// the running total, as a navy pill at the end of the button
+.submitPrice {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: $navy;
+  color: $yellow;
+  font-size: 1.05rem;
+  white-space: nowrap;
 }
 
 .arrow {
@@ -502,33 +586,22 @@ $error: #c81e28;
     border-top: 1px solid $field-line;
   }
 
-  .barTotal {
-    display: grid;
-    line-height: 1.1;
-
-    span {
-      font-size: 0.78rem;
-      color: rgba($navy, 0.65);
-    }
-
-    strong {
-      font-family: $font-display;
-      font-size: 1.3rem;
-      white-space: nowrap;
-    }
+  .submit {
+    min-height: 56px;
+    padding-inline: 20px 6px;
+    font-size: 1rem;
   }
 
-  .submit {
-    min-height: 54px;
-    padding-inline: 18px;
+  .submitPrice {
+    min-height: 44px;
+    padding-inline: 14px;
     font-size: 1rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .error,
-  .alert {
-    animation: none;
+  .reveal {
+    transition: none;
   }
 
   .spinner {
