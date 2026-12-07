@@ -1,0 +1,629 @@
+@use "../../styles/abstracts" as *;
+
+$side: 256px;
+$side-mini: 80px;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$t: 0.35s;
+
+.app {
+  --side: #{$side};
+  min-height: 100svh;
+
+  &[data-collapsed] {
+    @include up($bp-md) {
+      --side: #{$side-mini};
+    }
+  }
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 10px;
+  left: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: $yellow;
+  font-weight: 500;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// ─── Sidebar ────────────────────────────────────────────────────────
+.sidebar {
+  position: fixed;
+  z-index: 50;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--side);
+  padding: 18px 14px;
+  background: $navy;
+  color: $white;
+  overflow: hidden;
+  transition: width $t $ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    @include tile-pattern(0.06);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  // phones: an off-canvas drawer
+  @include down($bp-md) {
+    width: min(300px, 86vw);
+    transform: translateX(-100%);
+    transition:
+      transform 0.4s $ease,
+      box-shadow 0.4s;
+
+    &[data-open] {
+      transform: none;
+      box-shadow: 20px 0 60px -20px rgba($navy, 0.6);
+    }
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding-inline: 6px;
+  margin-bottom: 26px;
+}
+
+.logo {
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px $yellow;
+}
+
+.brandText {
+  display: grid;
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+
+  b {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: $yellow;
+  }
+
+  small {
+    margin-top: 3px;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+}
+
+.drawerClose {
+  display: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 12px;
+  background: rgba($white, 0.08);
+  color: $white;
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @include down($bp-md) {
+    display: grid;
+  }
+}
+
+.nav {
+  flex: 1;
+
+  ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); // labels must not widen the column
+    gap: 4px;
+  }
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: rgba($white, 0.72);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba($white, 0.07);
+    color: $white;
+  }
+
+  &[aria-current="page"] {
+    background: $yellow;
+    color: $navy;
+    box-shadow: 0 3px 0 $yellow-deep;
+  }
+}
+
+.navIcon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.navLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 0.2s;
+}
+
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding-inline: 7px;
+  border-radius: 99px;
+  background: $red;
+  color: $white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  [aria-current="page"] & {
+    background: $navy;
+    color: $yellow;
+  }
+}
+
+.sideFoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding-top: 14px;
+  border-top: 1px solid rgba($white, 0.1);
+}
+
+// small button at the end of the logo row
+.collapseBtn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba($white, 0.06);
+  color: rgba($white, 0.6);
+  cursor: pointer;
+  animation: fade-in 0.3s ease 0.15s backwards;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  @include focus-ring;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba($white, 0.12);
+    color: $yellow;
+  }
+
+  @include down($bp-md) {
+    display: none;
+  }
+}
+
+.logoBtn {
+  position: relative;
+  display: grid;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  @include focus-ring;
+
+  img {
+    transition:
+      transform 0.25s $ease,
+      box-shadow 0.25s;
+  }
+
+  &:hover img {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 3px $yellow, 0 0 0 7px rgba($yellow, 0.25);
+  }
+}
+
+// Collapsed: icons only, labels fade, tooltips on hover.
+@include up($bp-md) {
+  [data-collapsed] {
+    .brandText,
+    .navLabel {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .brand {
+      padding-inline: 6px;
+    }
+
+    .navLink {
+      padding-inline: 15px;
+    }
+
+    // the badge becomes a dot on the icon
+    .count {
+      position: absolute;
+      top: 8px;
+      left: 34px;
+      min-width: 10px;
+      height: 10px;
+      padding: 0;
+      font-size: 0;
+      box-shadow: 0 0 0 2px $navy;
+    }
+
+    .navLink::after,
+    .logoBtn::after {
+      content: attr(data-tip);
+      position: fixed;
+      left: calc(#{$side-mini} + 6px);
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: $navy;
+      color: $white;
+      font-size: 0.82rem;
+      box-shadow: 0 8px 20px -8px rgba($navy, 0.6);
+      opacity: 0;
+      translate: -6px 0;
+      pointer-events: none;
+      transition:
+        opacity 0.2s,
+        translate 0.2s;
+    }
+
+    .navLink:hover::after,
+    .navLink:focus-visible::after,
+    .logoBtn:hover::after,
+    .logoBtn:focus-visible::after {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  // the sidebar clips overflow, so let the tooltips escape when collapsed
+  .app[data-collapsed] .sidebar {
+    overflow: visible;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  background: rgba($navy, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+
+  &[data-open] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
+// ─── Main column ────────────────────────────────────────────────────
+.main {
+  min-width: 0;
+  transition: padding $t $ease;
+
+  @include up($bp-md) {
+    padding-inline-start: var(--side);
+  }
+}
+
+.topbar {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 16px;
+  background: rgba(#f2f4fa, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba($navy, 0.06);
+
+  @include up($bp-md) {
+    height: 72px;
+    padding: 0 32px;
+  }
+}
+
+.menuBtn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: $white;
+  box-shadow: 0 0 0 1px rgba($navy, 0.08);
+  cursor: pointer;
+  @include focus-ring;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
+.crumb {
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: rgba($navy, 0.55);
+
+  @include up($bp-md) {
+    display: none;
+  }
+}
+
+.lang {
+  display: flex;
+  gap: 2px;
+  margin-inline-start: auto;
+  padding: 3px;
+  border-radius: 99px;
+  background: $white;
+  box-shadow: 0 0 0 1px rgba($navy, 0.08);
+  transition: opacity 0.2s;
+
+  button {
+    min-width: 38px;
+    height: 32px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    color: rgba($navy, 0.6);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+    @include focus-ring;
+
+    &:hover {
+      color: $navy;
+    }
+
+    &[aria-pressed="true"] {
+      background: $navy;
+      color: $yellow;
+    }
+  }
+
+  &[data-pending] {
+    opacity: 0.6;
+  }
+}
+
+.user {
+  position: relative;
+}
+
+.userBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  border: 0;
+  border-radius: 99px;
+  background: $white;
+  box-shadow: 0 0 0 1px rgba($navy, 0.08);
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+  @include focus-ring;
+
+  &:hover {
+    box-shadow: 0 0 0 1px rgba($navy, 0.2);
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $navy;
+  color: $yellow;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.userName {
+  font-weight: 500;
+  font-size: 0.9rem;
+
+  @include down($bp-sm) {
+    display: none;
+  }
+}
+
+.chev {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+  transition: rotate 0.25s;
+
+  [aria-expanded="true"] & {
+    rotate: 180deg;
+  }
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  width: 240px;
+  padding: 6px;
+  border-radius: 16px;
+  background: $white;
+  box-shadow:
+    0 0 0 1px rgba($navy, 0.08),
+    0 20px 40px -16px rgba($navy, 0.45);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    transform 0.25s $ease,
+    visibility 0.25s;
+
+  &[data-open] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    visibility: visible;
+  }
+}
+
+.menuHead {
+  display: grid;
+  padding: 10px 12px 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba($navy, 0.08);
+
+  span {
+    font-size: 0.82rem;
+    color: rgba($navy, 0.55);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 0.92rem;
+  text-align: start;
+  cursor: pointer;
+  @include focus-ring;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+  }
+
+  &:hover {
+    background: #f4f6fc;
+  }
+}
+
+.content {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 22px 16px 60px;
+  animation: page-in 0.45s $ease backwards; // no fill afterwards: a lingering transform would trap fixed panels
+
+  @include up($bp-md) {
+    padding: 30px 32px 72px;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .count {
+    animation: none;
+  }
+
+  .sidebar,
+  .main {
+    transition: none;
+  }
+}

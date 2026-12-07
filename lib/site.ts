@@ -6,13 +6,20 @@ export const site = {
   arabicName: "وينها!",
   arabicMotto: "شوف، ركّز، ألقاها!",
   url: "https://winha.example.com", // [placeholder] replace with the real domain
-  price: "[XX] TND", // [placeholder]
-  buyUrl: "#buy", // [placeholder] link to shop / checkout
+  // [placeholder] prices in TND — confirm before launch
+  unitPrice: 49,
+  deliveryFee: 7,
+  currency: "TND",
+  maxQuantity: 10,
+  orderPath: "/order",
   howUrl: "#how-to-play",
   playUrl: "#find-the-match",
   symbolsPath: "/symboles",
   email: "hello@winha.example.com", // [placeholder]
 };
+
+// Shown wherever a single price is mentioned (e.g. the CTA section).
+export const priceLabel = `${site.unitPrice} ${site.currency}`;
 
 export const navHrefs = ["#how-to-play", "#why", "#faq", "#contact"] as const;
 

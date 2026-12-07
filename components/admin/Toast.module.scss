@@ -1,0 +1,65 @@
+@use "../../styles/abstracts" as *;
+
+.stack {
+  position: fixed;
+  z-index: 80;
+  inset-inline: 0;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 10px 16px 10px 10px;
+  border-radius: 14px;
+  background: $navy;
+  color: $white;
+  font-weight: 500;
+  font-size: 0.92rem;
+  box-shadow: 0 16px 34px -14px rgba($navy, 0.7);
+  animation: in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+
+  &[data-leaving] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: $yellow;
+  color: $navy;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 3;
+  }
+
+  .toast[data-tone="error"] & {
+    background: $red;
+    color: $white;
+  }
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+}

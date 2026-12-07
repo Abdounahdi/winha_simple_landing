@@ -82,7 +82,7 @@ export default async function SymbolsPage({ params }: Params) {
           </div>
         </section>
       </main>
-      <Footer t={t.footer} navLinks={t.nav.links} home={`/${lang}`} />
+      <Footer t={t.footer} navLinks={t.nav.links} lang={lang} home={`/${lang}`} />
     </>
   );
 }

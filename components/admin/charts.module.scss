@@ -1,0 +1,326 @@
+@use "../../styles/abstracts" as *;
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+// ─── Area chart ─────────────────────────────────────────────────────
+.area {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+
+  svg {
+    display: block;
+    overflow: visible;
+  }
+}
+
+.grid {
+  line {
+    stroke: rgba($navy, 0.08);
+    stroke-dasharray: 3 5;
+  }
+
+  text {
+    fill: rgba($navy, 0.45);
+    font-size: 11px;
+  }
+
+  animation: fade 0.5s ease both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+.xLabel {
+  fill: rgba($navy, 0.45);
+  font-size: 11px;
+  animation: fade 0.5s ease 0.3s both;
+}
+
+// the line draws from start to end…
+.line {
+  fill: none;
+  stroke: $blue;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.3s $ease 0.15s forwards;
+}
+
+// …and the area is revealed right behind it
+.fill {
+  clip-path: inset(0 100% 0 0);
+  animation: wipe 1.3s $ease 0.25s forwards;
+}
+
+.cursor {
+  pointer-events: none;
+
+  line {
+    stroke: rgba($navy, 0.25);
+    stroke-width: 1;
+  }
+
+  circle {
+    fill: $yellow;
+    stroke: $navy;
+    stroke-width: 3;
+  }
+}
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 1px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: $navy;
+  color: $white;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+  box-shadow: 0 10px 24px -10px rgba($navy, 0.6);
+  transition:
+    left 0.12s ease-out,
+    top 0.12s ease-out;
+
+  strong {
+    font-family: $font-display;
+    font-size: 1.05rem;
+    color: $yellow;
+    line-height: 1.1;
+  }
+
+  span {
+    opacity: 0.75;
+  }
+}
+
+// ─── Sparkline ──────────────────────────────────────────────────────
+.spark {
+  width: 100%;
+  height: 36px;
+
+  svg {
+    display: block;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: $blue;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.1s $ease var(--d, 0ms) forwards;
+  }
+
+  &[data-tone="green"] path {
+    stroke: #1a9c5b;
+  }
+
+  &[data-tone="red"] path {
+    stroke: $red;
+  }
+}
+
+// ─── Donut ──────────────────────────────────────────────────────────
+.donutWrap {
+  display: grid;
+  gap: 18px;
+  align-items: center;
+
+  @include up($bp-sm) {
+    grid-template-columns: 170px 1fr;
+  }
+}
+
+.donut {
+  position: relative;
+  width: 170px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    rotate: -90deg;
+  }
+}
+
+.track,
+.slice {
+  fill: none;
+  stroke-width: 14;
+}
+
+.track {
+  stroke: #eef1f8;
+}
+
+.slice {
+  stroke-linecap: butt;
+  animation: sweep 0.9s $ease both;
+  animation-delay: calc(0.15s + var(--i) * 0.12s);
+  transition:
+    opacity 0.25s,
+    stroke-width 0.25s;
+
+  &[data-dim] {
+    opacity: 0.25;
+  }
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.05;
+
+  strong {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 2.1rem;
+  }
+
+  > span {
+    font-size: 0.8rem;
+    color: rgba($navy, 0.55);
+  }
+}
+
+.legend {
+  display: grid;
+  gap: 4px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    cursor: default;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: #f4f6fc;
+    }
+  }
+
+  i {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+
+  span {
+    flex: 1;
+  }
+
+  b {
+    font-weight: 500;
+    color: rgba($navy, 0.65);
+  }
+}
+
+// ─── Bars ───────────────────────────────────────────────────────────
+.bars {
+  display: grid;
+  gap: 14px;
+
+  li {
+    animation: fade 0.4s ease both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+}
+
+.barHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+
+  b {
+    font-weight: 500;
+  }
+}
+
+.barTrack {
+  height: 10px;
+  border-radius: 99px;
+  background: #eef1f8;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, $blue, $sky);
+  transform-origin: left;
+  animation: grow 1s $ease both;
+  animation-delay: inherit;
+
+  [dir="rtl"] & {
+    transform-origin: right;
+  }
+}
+
+// ─── Keyframes ──────────────────────────────────────────────────────
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wipe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sweep {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .spark path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .fill {
+    animation: none;
+    clip-path: none;
+  }
+
+  .slice,
+  .barFill,
+  .bars li,
+  .grid,
+  .xLabel {
+    animation: none;
+  }
+}

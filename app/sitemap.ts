@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "", priority: 1 },
     { path: site.symbolsPath, priority: 0.7 },
+    { path: site.orderPath, priority: 0.8 },
   ];
   return pages.flatMap(({ path, priority }) => {
     const languages = Object.fromEntries(locales.map((l) => [l, `${site.url}/${l}${path}`]));
