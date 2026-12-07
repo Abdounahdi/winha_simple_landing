@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { logout } from "@/app/admin/login/actions";
-import { getNewOrdersCount, subscribe } from "@/lib/admin/data";
+import { getNewOrdersCount, subscribe, setDataSource } from "@/lib/admin/data";
 import { initials } from "@/lib/admin/format";
 import { fill } from "@/lib/admin/i18n";
 import { images } from "@/lib/images";
@@ -24,13 +24,21 @@ const NAV: { href: string; key: "dashboard" | "orders" | "customers" | "product"
 
 const COLLAPSE_KEY = "winha-admin-collapsed";
 
-export function Shell({ user, children }: { user: { name: string; email: string }; children: React.ReactNode }) {
+export function Shell({ user, demo: initialDemo, children }: { user: { name: string; email: string }; demo: boolean; children: React.ReactNode }) {
   const pathname = usePathname();
   const { t } = useT();
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [menu, setMenu] = useState(false);
   const [badge, setBadge] = useState<number | null>(null);
+  const [demo, setDemo] = useState(initialDemo);
+  // Point the data functions at the right source before any page loads (pages load in effects).
+  setDataSource(demo);
+
+  const toggleDemo = () => {
+    setDataSource(!demo, true);
+    setDemo(!demo);
+  };
   const menuRef = useRef<HTMLDivElement>(null);
 
   const active = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
@@ -60,7 +68,7 @@ export function Shell({ user, children }: { user: { name: string; email: string 
       live = false;
       unsubscribe();
     };
-  }, []);
+  }, [demo]);
 
   // Close the mobile drawer and user menu when the page changes.
   useEffect(() => {
@@ -163,6 +171,11 @@ export function Shell({ user, children }: { user: { name: string; email: string 
             </button>
             <p className={styles.crumb}>{current ? t.nav[current.key] : t.common.backoffice}</p>
 
+            <button type="button" className={styles.demoBtn} onClick={toggleDemo} aria-pressed={demo} title={t.common.demo}>
+              <AIcon name="sparkle" />
+              <span className={styles.demoLabel}>{t.common.demoShort}</span>
+              <span className={styles.demoSwitch} aria-hidden="true" />
+            </button>
             <LangSwitch className={styles.lang} />
 
             <div className={styles.user} ref={menuRef}>
@@ -190,8 +203,20 @@ export function Shell({ user, children }: { user: { name: string; email: string 
             </div>
           </header>
 
-          {/* keyed by page so each page fades in on navigation */}
-          <main id="main" key={pathname} className={styles.content}>
+
+          {/* keyed by page and data source: switching demo on/off reloads the page's data */}
+          <main id="main" key={`${pathname}-${demo}`} className={styles.content}>
+            {demo && (
+              <div className={styles.demoBanner} role="status">
+                <AIcon name="sparkle" />
+                <p>
+                  <strong>{t.common.demo}</strong> · {t.common.demoBanner}
+                </p>
+                <button type="button" onClick={toggleDemo}>
+                  {t.common.demoOff}
+                </button>
+              </div>
+            )}
             {children}
           </main>
         </div>
