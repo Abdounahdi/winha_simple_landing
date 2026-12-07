@@ -1,13 +1,13 @@
 import Image from "next/image";
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { priceLabel, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { images } from "@/lib/images";
 import { Icon } from "./Icon";
 import styles from "./Cta.module.scss";
 
-type Props = { t: Dictionary["cta"]; buy: string; how: string; lang: Locale };
+type Props = { t: Dictionary["cta"]; buy: string; how: string; lang: Locale; price: string | null };
 
-export function Cta({ t, buy, how, lang }: Props) {
+export function Cta({ t, buy, how, lang, price }: Props) {
   return (
     <section className="shell" id="buy" aria-labelledby="cta-title">
       <div className={styles.cta}>
@@ -17,7 +17,8 @@ export function Cta({ t, buy, how, lang }: Props) {
             <span>{t.titleHl}</span>
           </h2>
           <p>
-            {t.text} <strong>{priceLabel}</strong>
+            {t.text}
+            {price && <strong> {price}</strong>}
           </p>
           <div className={styles.ctas}>
             <a href={`/${lang}${site.orderPath}`} className="btn btn--primary">

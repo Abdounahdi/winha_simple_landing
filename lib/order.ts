@@ -1,8 +1,5 @@
-// Everything about an order that isn't UI: the shape of the data, pricing,
-// validation, and the call that "places" it.
-//
-// Nothing is saved yet. When Supabase is added, only `placeOrder` needs to
-// change: insert the row and return what the database gives back.
+// Everything about an order that isn't UI: the shape of the data, pricing and
+// validation. Saving happens in ./order-actions (server) through Supabase.
 
 import { GOVERNORATE_BY_ID } from "./governorates";
 import { site } from "./site";
@@ -43,14 +40,20 @@ export const emptyOrder: OrderDetails = {
   note: "",
 };
 
-export function clampQuantity(n: number): number {
+export function clampQuantity(n: number, max: number = site.maxQuantity): number {
   if (!Number.isFinite(n)) return 1;
-  return Math.min(site.maxQuantity, Math.max(1, Math.round(n)));
+  return Math.min(Math.max(1, max), Math.max(1, Math.round(n)));
 }
 
-export function pricing(quantity: number) {
-  const subtotal = clampQuantity(quantity) * site.unitPrice;
-  return { subtotal, deliveryFee: site.deliveryFee, total: subtotal + site.deliveryFee };
+/** Live prices, as given by the store_info() database function. */
+export type Prices = { price: number; deliveryFee: number; freeDeliveryFrom: number | null };
+
+/** Same rule as the database: free delivery once the subtotal reaches the threshold. */
+export function pricing(quantity: number, prices: Prices) {
+  const subtotal = clampQuantity(quantity) * prices.price;
+  const free = prices.freeDeliveryFrom !== null && subtotal >= prices.freeDeliveryFrom;
+  const deliveryFee = free ? 0 : prices.deliveryFee;
+  return { subtotal, deliveryFee, total: subtotal + deliveryFee };
 }
 
 /**
@@ -75,17 +78,17 @@ export function validateField(field: OrderField, details: OrderDetails): OrderEr
   const value = details[field].trim();
   switch (field) {
     case "fullName":
-      return value.length >= 3 && /\s/.test(value) ? null : "name";
+      return value.length >= 3 && value.length <= 120 && /\s/.test(value) ? null : "name";
     case "phone":
       return normalizePhone(value) ? null : "phone";
     case "email":
-      return value === "" || EMAIL.test(value) ? null : "email";
+      return value === "" || (value.length <= 200 && EMAIL.test(value)) ? null : "email";
     case "governorate":
       return GOVERNORATE_BY_ID[value] ? null : "governorate";
     case "city":
-      return value.length >= 2 ? null : "city";
+      return value.length >= 2 && value.length <= 80 ? null : "city";
     case "address":
-      return value.length >= 5 ? null : "address";
+      return value.length >= 5 && value.length <= 300 ? null : "address";
     case "note":
       return null;
   }
@@ -103,12 +106,6 @@ export function validateOrder(details: OrderDetails): Partial<Record<OrderField,
   return errors;
 }
 
-function orderId(): string {
-  const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I/L mix-ups over the phone
-  const bytes = crypto.getRandomValues(new Uint8Array(6));
-  return "WH-" + Array.from(bytes, (b) => alphabet[b % alphabet.length]).join("");
-}
-
 /** Clean the raw form values into what would be stored. */
 export function cleanOrder(details: OrderDetails): OrderDetails {
   return {
@@ -119,26 +116,6 @@ export function cleanOrder(details: OrderDetails): OrderDetails {
     governorate: details.governorate,
     city: details.city.trim(),
     address: details.address.trim(),
-    note: details.note.trim(),
-  };
-}
-
-/**
- * Places the order. For now it only waits a moment and builds the receipt.
- * TODO(supabase): insert into an `orders` table and return the stored row.
- */
-export async function placeOrder(details: OrderDetails): Promise<PlacedOrder> {
-  const clean = cleanOrder(details);
-  const errors = validateOrder(clean);
-  if (Object.keys(errors).length > 0) throw new Error("Order is not valid");
-
-  await new Promise((resolve) => setTimeout(resolve, 1400));
-
-  return {
-    ...clean,
-    ...pricing(clean.quantity),
-    id: orderId(),
-    payment: "cash_on_delivery",
-    createdAt: new Date().toISOString(),
+    note: details.note.trim().slice(0, 500),
   };
 }

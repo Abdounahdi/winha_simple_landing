@@ -9,6 +9,7 @@ import { fill } from "@/lib/admin/i18n";
 import { images } from "@/lib/images";
 import { useT } from "./I18n";
 import { AIcon } from "./icons";
+import { LoadError } from "./LoadError";
 import { CountUp } from "./motion";
 import ui from "./ui.module.scss";
 import styles from "./Customers.module.scss";
@@ -21,12 +22,17 @@ export function Customers() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
   const [limit, setLimit] = useState(PAGE);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const q = useDeferredValue(query);
   const { t, f } = useT();
 
   useEffect(() => {
-    getCustomers().then(setList);
-  }, []);
+    setFailed(false);
+    getCustomers()
+      .then(setList)
+      .catch(() => setFailed(true));
+  }, [attempt]);
   useEffect(() => setLimit(PAGE), [q, sort]);
 
   const stats = useMemo(() => {
@@ -98,7 +104,9 @@ export function Customers() {
       </div>
 
       <section className={`${ui.card} ${styles.list}`} aria-busy={!list}>
-        {!list ? (
+        {failed ? (
+          <LoadError onRetry={() => setAttempt((a) => a + 1)} />
+        ) : !list ? (
           Array.from({ length: 7 }, (_, i) => (
             <div key={i} className={styles.skRow}>
               <div className="skeleton" style={{ width: 42, height: 42, borderRadius: "50%" }} />

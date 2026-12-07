@@ -9,13 +9,14 @@ import {
   clampQuantity,
   emptyOrder,
   FIELD_ORDER,
-  placeOrder,
   pricing,
+  type Prices,
   validateOrder,
   type OrderDetails,
   type OrderField,
   type PlacedOrder,
 } from "@/lib/order";
+import { placeOrderAction } from "@/lib/order-actions";
 import { site } from "@/lib/site";
 import { Icon } from "../Icon";
 import styles from "./OrderForm.module.scss";
@@ -23,12 +24,14 @@ import styles from "./OrderForm.module.scss";
 type Props = {
   t: Dictionary["order"];
   lang: Locale;
+  prices: Prices;
+  maxQuantity: number;
   onPlaced: (order: PlacedOrder) => void;
 };
 
-type Status = "idle" | "placing" | "failed";
+type Status = "idle" | "placing" | "failed" | "soldOut";
 
-export function OrderForm({ t, lang, onPlaced }: Props) {
+export function OrderForm({ t, lang, prices, maxQuantity, onPlaced }: Props) {
   const [values, setValues] = useState<OrderDetails>(emptyOrder);
   const [touched, setTouched] = useState<Set<OrderField>>(() => new Set());
   const [attempted, setAttempted] = useState(false);
@@ -39,7 +42,7 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
   const errors = useMemo(() => validateOrder(values), [values]);
   const visibleError = (f: OrderField) => (attempted || touched.has(f) ? errors[f] : undefined);
   const hasErrors = Object.keys(errors).length > 0;
-  const price = pricing(values.quantity);
+  const price = pricing(values.quantity, prices);
   const money = (n: number) => `${n} ${t.currency}`;
   const placing = status === "placing";
 
@@ -84,8 +87,9 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
 
     setStatus("placing");
     try {
-      const order = await placeOrder(values);
-      onPlaced(order);
+      const result = await placeOrderAction(values, lang);
+      if (result.ok) onPlaced(result.order);
+      else setStatus(result.error === "out_of_stock" || result.error === "unavailable" ? "soldOut" : "failed");
     } catch {
       setStatus("failed");
     }
@@ -108,14 +112,14 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
               <p className={styles.itemText}>
                 <strong>{lang === "ar" ? site.arabicName : site.name}</strong>
                 <span>
-                  {money(site.unitPrice)} {t.each}
+                  {money(prices.price)} {t.each}
                 </span>
               </p>
             </div>
             <div className={styles.stepper} role="group" aria-label={t.quantity}>
               <button
                 type="button"
-                onClick={() => set("quantity", clampQuantity(values.quantity - 1))}
+                onClick={() => set("quantity", clampQuantity(values.quantity - 1, maxQuantity))}
                 disabled={values.quantity <= 1}
                 aria-label={t.decrease}
               >
@@ -128,8 +132,8 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
               </output>
               <button
                 type="button"
-                onClick={() => set("quantity", clampQuantity(values.quantity + 1))}
-                disabled={values.quantity >= site.maxQuantity}
+                onClick={() => set("quantity", clampQuantity(values.quantity + 1, maxQuantity))}
+                disabled={values.quantity >= maxQuantity}
                 aria-label={t.increase}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -263,7 +267,7 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
           </div>
           <div>
             <dt>{t.delivery}</dt>
-            <dd>{money(price.deliveryFee)}</dd>
+            <dd>{price.deliveryFee === 0 ? t.freeDelivery : money(price.deliveryFee)}</dd>
           </div>
           <div className={styles.totalRow}>
             <dt>{t.total}</dt>
@@ -274,7 +278,7 @@ export function OrderForm({ t, lang, onPlaced }: Props) {
 
       <div aria-live="assertive" className={styles.alerts}>
         <Reveal className={styles.alert} message={attempted && hasErrors ? t.errorSummary : null} />
-        <Reveal className={styles.alert} message={status === "failed" ? t.failed : null} />
+        <Reveal className={styles.alert} message={status === "failed" ? t.failed : status === "soldOut" ? t.soldOut : null} />
       </div>
 
       {/* On phones this bar sticks to the bottom of the screen while you fill the form.

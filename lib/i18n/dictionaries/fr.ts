@@ -207,6 +207,11 @@ const fr: Dictionary = {
     privacy: "Tes coordonnées servent uniquement à livrer ta commande.",
     errorSummary: "Quelques infos sont à revoir. Vérifie les champs en rouge.",
     failed: "Un problème est survenu et ta commande n'a pas été envoyée. Réessaie.",
+    soldOut: "Désolé, il ne reste plus assez de jeux pour cette quantité. Essaie moins, ou reviens bientôt.",
+    freeDelivery: "Offerte",
+    unavailableTitle: "De retour très vite",
+    unavailableText: "Winha est en rupture de stock pour le moment. On réapprovisionne, repasse dans quelques jours.",
+    backHome: "Retour à l'accueil",
     errors: {
       name: "Indique ton nom et ton prénom.",
       phone: "Entre un numéro tunisien valide (8 chiffres).",

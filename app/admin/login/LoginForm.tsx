@@ -57,7 +57,7 @@ export function LoginForm({ next }: { next: string }) {
         {state.error && (
           <p key={state.attempt} className={styles.error}>
             <AIcon name="alert" />
-            {state.error === "invalid" ? t.login.invalid : t.login.config}
+            {t.login[state.error]}
           </p>
         )}
       </div>

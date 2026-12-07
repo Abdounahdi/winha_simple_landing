@@ -22,6 +22,10 @@ const en = {
     seeAll: "See all",
     loading: "Loading",
     language: "Language",
+    loadFailed: "Couldn't load this",
+    loadFailedText: "Check your connection and try again.",
+    retry: "Try again",
+    saveFailed: "Couldn't save. Try again.",
   },
   login: {
     title: "Sign in",
@@ -34,6 +38,7 @@ const en = {
     submit: "Sign in",
     submitting: "Signing in…",
     invalid: "That email and password don't match.",
+    not_admin: "This account doesn't have access to the backoffice.",
     config: "Sign-in isn't configured on this server yet.",
   },
   nav: {
@@ -242,6 +247,10 @@ const fr: AdminDict = {
     seeAll: "Tout voir",
     loading: "Chargement",
     language: "Langue",
+    loadFailed: "Impossible de charger",
+    loadFailedText: "Vérifie ta connexion et réessaie.",
+    retry: "Réessayer",
+    saveFailed: "Impossible d'enregistrer. Réessaie.",
   },
   login: {
     title: "Connexion",
@@ -254,6 +263,7 @@ const fr: AdminDict = {
     submit: "Se connecter",
     submitting: "Connexion…",
     invalid: "L'e-mail et le mot de passe ne correspondent pas.",
+    not_admin: "Ce compte n'a pas accès au backoffice.",
     config: "La connexion n'est pas encore configurée sur ce serveur.",
   },
   nav: {

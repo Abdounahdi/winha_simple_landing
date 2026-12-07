@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { getSettings, saveSettings, type StoreSettings } from "@/lib/admin/data";
 import { useT } from "./I18n";
 import { AIcon } from "./icons";
+import { LoadError } from "./LoadError";
 import { SaveBar } from "./SaveBar";
 import { useToast } from "./Toast";
 import ui from "./ui.module.scss";
@@ -13,16 +14,21 @@ export function Settings({ email }: { email: string }) {
   const [saved, setSaved] = useState<StoreSettings | null>(null);
   const [draft, setDraft] = useState<StoreSettings | null>(null);
   const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const toast = useToast();
   const { t } = useT();
   const st = t.settings;
 
   useEffect(() => {
-    getSettings().then((s) => {
-      setSaved(s);
-      setDraft(s);
-    });
-  }, []);
+    setFailed(false);
+    getSettings()
+      .then((s) => {
+        setSaved(s);
+        setDraft(s);
+      })
+      .catch(() => setFailed(true));
+  }, [attempt]);
 
   const dirty = !!saved && !!draft && JSON.stringify(saved) !== JSON.stringify(draft);
   const set = <K extends keyof StoreSettings>(key: K, value: StoreSettings[K]) => setDraft((d) => (d ? { ...d, [key]: value } : d));
@@ -30,11 +36,16 @@ export function Settings({ email }: { email: string }) {
   const save = async () => {
     if (!draft) return;
     setSaving(true);
-    const s = await saveSettings(draft);
-    setSaved(s);
-    setDraft(s);
-    setSaving(false);
-    toast(st.saved);
+    try {
+      const s = await saveSettings(draft);
+      setSaved(s);
+      setDraft(s);
+      toast(st.saved);
+    } catch {
+      toast(t.common.saveFailed, "error");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -46,7 +57,9 @@ export function Settings({ email }: { email: string }) {
         </div>
       </div>
 
-      {!draft ? (
+      {failed && !draft ? (
+        <LoadError onRetry={() => setAttempt((a) => a + 1)} />
+      ) : !draft ? (
         <div className={styles.grid}>
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className={ui.card}>

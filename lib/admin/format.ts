@@ -1,6 +1,6 @@
 import { GOVERNORATE_BY_ID } from "../governorates";
 import { fill, type AdminDict, type AdminLang } from "./i18n";
-import type { OrderStatus } from "./data";
+import type { OrderStatus } from "./types";
 
 export function phone(p: string) {
   return p.length === 8 ? `${p.slice(0, 2)} ${p.slice(2, 5)} ${p.slice(5)}` : p;
