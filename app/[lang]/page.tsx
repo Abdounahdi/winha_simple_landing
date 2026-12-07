@@ -53,7 +53,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Intro tagline={t.intro.tagline} />
       <Header t={t.nav} lang={lang} />
       <main className="page">
-        <Hero t={t.hero} buy={t.nav.buy} />
+        <Hero t={t.hero} buy={t.nav.buy} lang={lang} />
         <Stats t={t.stats} />
         <HowItWorks t={t.how} />
         <FindMatch t={t.play} lang={lang} />
@@ -62,9 +62,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <Feature t={t.feature} />
         <Showcase t={t.showcase} lang={lang} />
         <Faq t={t.faq} />
-        <Cta t={t.cta} buy={t.nav.buy} how={t.hero.how} />
+        <Cta t={t.cta} buy={t.nav.buy} how={t.hero.how} lang={lang} />
       </main>
-      <Footer t={t.footer} navLinks={t.nav.links} />
+      <Footer t={t.footer} navLinks={t.nav.links} lang={lang} />
     </>
   );
 }

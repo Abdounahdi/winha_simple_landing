@@ -1,0 +1,98 @@
+@use "../../styles/abstracts" as *;
+
+.gallery {
+  display: grid;
+  gap: 12px;
+}
+
+.track {
+  display: flex;
+  aspect-ratio: 4 / 3;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: $radius;
+  background: $white;
+  box-shadow: 0 0 0 3px $navy;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include up($bp-md) {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  img {
+    object-fit: cover;
+  }
+
+  .contain {
+    object-fit: contain;
+    padding: 6%;
+  }
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 3px 6px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.thumb {
+  position: relative;
+  flex: 0 0 56px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: $radius-sm;
+  overflow: hidden;
+  background: $white;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba($navy, 0.18);
+  opacity: 0.7;
+  transition:
+    opacity 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  @include focus-ring;
+
+  img {
+    object-fit: cover;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &[aria-current] {
+    opacity: 1;
+    box-shadow: 0 0 0 3px $navy;
+    transform: translateY(-2px);
+  }
+
+  @include up($bp-md) {
+    flex-basis: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
+}
