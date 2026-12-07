@@ -1,0 +1,221 @@
+@use "../../styles/abstracts" as *;
+
+.grid {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 80px; // room for the save bar
+
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 20px;
+  }
+}
+
+.side {
+  display: grid;
+  gap: 16px;
+
+  @include up($bp-lg) {
+    gap: 20px;
+  }
+
+  [data-low] {
+    box-shadow:
+      0 0 0 2px rgba($red, 0.3),
+      0 12px 30px -22px rgba($navy, 0.35);
+  }
+}
+
+.preview {
+  @include up($bp-lg) {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.photo {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: $cream;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+.live {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: $navy;
+  color: rgba($white, 0.8);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+
+  &[data-on] {
+    background: $yellow;
+    color: $navy;
+  }
+}
+
+.name {
+  margin-top: 16px;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+.sku {
+  margin-top: 2px;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: rgba($navy, 0.5);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 18px 0;
+
+  div {
+    padding: 12px;
+    border-radius: 14px;
+    background: #f4f6fc;
+  }
+
+  dt {
+    font-size: 0.76rem;
+    color: rgba($navy, 0.55);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+}
+
+// ─── Stock stepper ──────────────────────────────────────────────────
+.stockRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepBtn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: $navy;
+  color: $yellow;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.12s,
+    background-color 0.2s,
+    color 0.2s;
+  @include focus-ring;
+
+  &:hover {
+    background: $yellow;
+    color: $navy;
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.stockInput {
+  position: relative;
+  flex: 1;
+
+  input {
+    width: 100%;
+    height: 56px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background: #f4f6fc;
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.8rem;
+    text-align: center;
+    -moz-appearance: textfield;
+    transition:
+      border-color 0.25s,
+      background-color 0.25s;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $blue;
+      background: $white;
+    }
+  }
+
+  // shows how much the stock changed since the last save
+  small {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 12px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: #fde4e4;
+    color: #b3161f;
+    font-size: 0.8rem;
+    font-weight: 700;
+    translate: 0 -50%;
+    animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &[data-up] {
+      background: #ddf5e7;
+      color: #137a45;
+    }
+  }
+}
+
+.quickAdd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+
+  span {
+    margin-inline-end: auto;
+    font-size: 0.88rem;
+    color: rgba($navy, 0.6);
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
