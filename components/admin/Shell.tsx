@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { logout } from "@/app/admin/login/actions";
-import { newOrdersCount, subscribe } from "@/lib/admin/data";
+import { getNewOrdersCount, subscribe } from "@/lib/admin/data";
 import { initials } from "@/lib/admin/format";
 import { fill } from "@/lib/admin/i18n";
 import { images } from "@/lib/images";
@@ -49,9 +49,17 @@ export function Shell({ user, children }: { user: { name: string; email: string 
 
   // New-orders badge, kept in sync when an order is confirmed.
   useEffect(() => {
-    const update = () => setBadge(newOrdersCount());
+    let live = true;
+    const update = () =>
+      getNewOrdersCount()
+        .then((n) => live && setBadge(n))
+        .catch(() => {});
     update();
-    return subscribe(update);
+    const unsubscribe = subscribe(update);
+    return () => {
+      live = false;
+      unsubscribe();
+    };
   }, []);
 
   // Close the mobile drawer and user menu when the page changes.

@@ -9,6 +9,7 @@ import { images } from "@/lib/images";
 import Image from "next/image";
 import { useT } from "./I18n";
 import { AIcon } from "./icons";
+import { LoadError } from "./LoadError";
 import { OrderPanel } from "./OrderPanel";
 import { useToast } from "./Toast";
 import ui from "./ui.module.scss";
@@ -28,6 +29,8 @@ export function Orders() {
   const [query, setQuery] = useState(() => params.get("q") ?? "");
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const deferred = useDeferredValue(query);
 
   const filter = (STATUSES as readonly string[]).includes(params.get("status") ?? "") ? (params.get("status") as OrderStatus) : "all";
@@ -46,8 +49,11 @@ export function Orders() {
   );
 
   useEffect(() => {
-    getOrders().then(setOrders);
-  }, []);
+    setFailed(false);
+    getOrders()
+      .then(setOrders)
+      .catch(() => setFailed(true));
+  }, [attempt]);
 
   useEffect(() => setPage(0), [filter, deferred]);
 
@@ -146,6 +152,9 @@ export function Orders() {
         </label>
       </div>
 
+      {failed ? (
+        <LoadError onRetry={() => setAttempt((a) => a + 1)} />
+      ) : (
       <section className={`${ui.card} ${styles.list}`} aria-busy={!orders}>
         {!orders ? (
           <ListSkeleton />
@@ -261,6 +270,7 @@ export function Orders() {
           </>
         )}
       </section>
+      )}
 
       <OrderPanel order={open} busy={!!open && busy === open.id} onClose={() => setParam("open", null)} onStatus={changeStatus} />
     </>

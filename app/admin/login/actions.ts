@@ -1,37 +1,39 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { checkCredentials } from "@/lib/admin/auth";
-import { SESSION_COOKIE, SESSION_TTL, safeNext, signSession } from "@/lib/admin/session";
+import { safeNext } from "@/lib/admin/auth";
+import { createClient } from "@/lib/supabase/server";
 
-export type LoginState = { error: "invalid" | "config" | null; email: string; attempt: number };
+export type LoginState = { error: "invalid" | "not_admin" | "config" | null; email: string; attempt: number };
 
 export async function login(prev: LoginState, form: FormData): Promise<LoginState> {
-  const email = String(form.get("email") ?? "").slice(0, 200);
+  const email = String(form.get("email") ?? "").trim().slice(0, 200);
   const password = String(form.get("password") ?? "").slice(0, 200);
   const next = safeNext(form.get("next"));
+  const fail = (error: LoginState["error"]) => ({ error, email, attempt: prev.attempt + 1 });
 
-  // A short, constant pause: slows down password guessing and lets the button state read.
-  await new Promise((r) => setTimeout(r, 600));
+  let supabase;
+  try {
+    supabase = await createClient();
+  } catch {
+    return fail("config");
+  }
 
-  const user = await checkCredentials(email, password);
-  if (!user) return { error: "invalid", email, attempt: prev.attempt + 1 };
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error || !data.user) return fail("invalid");
 
-  const token = await signSession(user);
-  if (!token) return { error: "config", email, attempt: prev.attempt + 1 };
+  // Signed in, but only people on the admin list get into the backoffice.
+  const { data: row } = await supabase.from("admins").select("user_id").eq("user_id", data.user.id).maybeSingle();
+  if (!row) {
+    await supabase.auth.signOut();
+    return fail("not_admin");
+  }
 
-  (await cookies()).set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/admin",
-    maxAge: SESSION_TTL,
-  });
   redirect(next);
 }
 
 export async function logout() {
-  (await cookies()).set(SESSION_COOKIE, "", { path: "/admin", maxAge: 0 });
+  const supabase = await createClient();
+  await supabase.auth.signOut();
   redirect("/admin/login");
 }

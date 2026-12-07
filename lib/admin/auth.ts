@@ -1,38 +1,37 @@
-// Server-side only: checks admin credentials and reads the session cookie.
-// Never import this from a client component.
-//
-// TODO(supabase): replace checkCredentials with supabase.auth.signInWithPassword.
+// Server only: who is signed in to the backoffice, and are they an admin.
 
-import { cookies } from "next/headers";
-import { SESSION_COOKIE, verifySession, type AdminSession } from "./session";
+import { cache } from "react";
+import { createClient } from "@/lib/supabase/server";
 
-// Demo account until Supabase Auth is wired in.
-const DEMO_ADMIN = {
-  id: "admin-1",
-  name: "Winha Admin",
-  email: process.env.ADMIN_EMAIL ?? "winha@gmail.com",
-  password: process.env.ADMIN_PASSWORD ?? "winha",
-};
+export type Admin = { id: string; email: string; name: string };
 
-async function digest(value: string): Promise<Uint8Array> {
-  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
+/** The signed-in admin, or null (not signed in, or signed in but not on the admin list). */
+export const getAdmin = cache(async (): Promise<Admin | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  const user = data.user;
+  if (!user) return null;
+
+  // RLS only shows a user their own admins row, so this is "am I an admin?".
+  const { data: row } = await supabase.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (!row) return null;
+
+  const email = user.email ?? "";
+  const fromMeta = typeof user.user_metadata?.name === "string" ? user.user_metadata.name : "";
+  const fromEmail = email.split("@")[0].replace(/[._-]+/g, " ");
+  const name = (fromMeta || fromEmail).replace(/\b\w/g, (c: string) => c.toUpperCase());
+  return { id: user.id, email, name };
+});
+
+/** For server actions: the admin's Supabase client, or an error. */
+export async function requireAdmin() {
+  const admin = await getAdmin();
+  if (!admin) throw new Error("Not allowed");
+  return createClient();
 }
 
-// Compare fixed-length hashes byte by byte so timing doesn't leak how much matched.
-async function safeEqual(a: string, b: string): Promise<boolean> {
-  const [x, y] = await Promise.all([digest(a), digest(b)]);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0;
-}
-
-export async function checkCredentials(email: string, password: string) {
-  const emailOk = await safeEqual(email.trim().toLowerCase(), DEMO_ADMIN.email.toLowerCase());
-  const passOk = await safeEqual(password, DEMO_ADMIN.password);
-  return emailOk && passOk ? { sub: DEMO_ADMIN.id, email: DEMO_ADMIN.email, name: DEMO_ADMIN.name } : null;
-}
-
-export async function getSession(): Promise<AdminSession | null> {
-  const store = await cookies();
-  return verifySession(store.get(SESSION_COOKIE)?.value);
+/** Only allow redirects back into the admin, never to another site. */
+export function safeNext(value: unknown): string {
+  const v = typeof value === "string" ? value : "";
+  return v.startsWith("/admin") && !v.startsWith("//") && !v.startsWith("/admin/login") ? v : "/admin";
 }

@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { useT } from "./I18n";
 import { AIcon } from "./icons";
 import { CountUp } from "./motion";
+import { LoadError } from "./LoadError";
 import { SaveBar } from "./SaveBar";
 import { useToast } from "./Toast";
 import ui from "./ui.module.scss";
@@ -17,15 +18,20 @@ export function Product() {
   const [saved, setSaved] = useState<ProductInfo | null>(null);
   const [draft, setDraft] = useState<ProductInfo | null>(null);
   const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const toast = useToast();
   const { t, f } = useT();
 
   useEffect(() => {
-    getProduct().then((p) => {
-      setSaved(p);
-      setDraft(p);
-    });
-  }, []);
+    setFailed(false);
+    getProduct()
+      .then((p) => {
+        setSaved(p);
+        setDraft(p);
+      })
+      .catch(() => setFailed(true));
+  }, [attempt]);
 
   const dirty = !!saved && !!draft && JSON.stringify(saved) !== JSON.stringify(draft);
   const set = <K extends keyof ProductInfo>(key: K, value: ProductInfo[K]) => setDraft((d) => (d ? { ...d, [key]: value } : d));
@@ -34,12 +40,26 @@ export function Product() {
   const save = async () => {
     if (!draft) return;
     setSaving(true);
-    const p = await saveProduct(draft);
-    setSaved(p);
-    setDraft(p);
-    setSaving(false);
-    toast(t.product.saved);
+    try {
+      const p = await saveProduct(draft);
+      setSaved(p);
+      setDraft(p);
+      toast(t.product.saved);
+    } catch {
+      toast(t.common.saveFailed, "error");
+    } finally {
+      setSaving(false);
+    }
   };
+
+  if (failed && !draft) {
+    return (
+      <>
+        <Header />
+        <LoadError onRetry={() => setAttempt((a) => a + 1)} />
+      </>
+    );
+  }
 
   if (!draft || !saved) {
     return (

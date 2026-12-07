@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
 import { defaultLocale, isLocale, locales, type Locale } from "@/lib/i18n/config";
-import { SESSION_COOKIE, verifySession } from "@/lib/admin/session";
 
 // Pick the best language from the browser's Accept-Language header.
 function detectLocale(request: NextRequest): Locale {
@@ -19,28 +19,49 @@ function detectLocale(request: NextRequest): Locale {
   return defaultLocale;
 }
 
-// Backoffice: everything under /admin needs a valid session, except the login page.
+// Backoffice: refresh the Supabase session, and send anyone signed out to the login page.
+// (The admin list itself is checked in the panel layout and in every server action.)
 async function guardAdmin(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const session = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const onLogin = pathname === "/admin/login";
 
-  if (!session && !onLogin) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin/login";
-    url.search = pathname === "/admin" ? "" : `?next=${encodeURIComponent(pathname + search)}`;
-    return NextResponse.redirect(url);
-  }
-  if (session && onLogin) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin";
-    url.search = "";
-    return NextResponse.redirect(url);
+  let response = NextResponse.next({ request });
+  let signedIn = false;
+
+  if (url && key) {
+    const supabase = createServerClient(url, key, {
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll: (list) => {
+          for (const { name, value } of list) request.cookies.set(name, value);
+          response = NextResponse.next({ request });
+          for (const { name, value, options } of list) response.cookies.set(name, value, options);
+        },
+      },
+    });
+    const { data } = await supabase.auth.getUser();
+    signedIn = !!data.user;
   }
 
-  const res = NextResponse.next();
-  res.headers.set("X-Robots-Tag", "noindex, nofollow");
-  return res;
+  const redirectTo = (path: string, query = "") => {
+    const to = request.nextUrl.clone();
+    to.pathname = path;
+    to.search = query;
+    const res = NextResponse.redirect(to);
+    // keep any refreshed session cookies
+    for (const c of response.cookies.getAll()) res.cookies.set(c);
+    return res;
+  };
+
+  if (!signedIn && !onLogin) {
+    return redirectTo("/admin/login", pathname === "/admin" ? "" : `?next=${encodeURIComponent(pathname + search)}`);
+  }
+  if (signedIn && onLogin) return redirectTo("/admin");
+
+  response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
 }
 
 // Any site URL without a language prefix (e.g. "/") is redirected to /en, /fr or /ar.
