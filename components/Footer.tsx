@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Dictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
 import { navHrefs, site, socials } from "@/lib/site";
 import { Icon } from "./Icon";
 import { Newsletter } from "./Newsletter";
@@ -7,9 +8,9 @@ import { images } from "@/lib/images";
 import styles from "./Footer.module.scss";
 
 // `home` is "" on the home page and "/en" (etc.) on other pages.
-type Props = { t: Dictionary["footer"]; navLinks: string[]; home?: string };
+type Props = { t: Dictionary["footer"]; navLinks: string[]; lang: Locale; home?: string };
 
-export function Footer({ t, navLinks, home = "" }: Props) {
+export function Footer({ t, navLinks, lang, home = "" }: Props) {
   const year = new Date().getFullYear();
 
   return (
@@ -48,7 +49,7 @@ export function Footer({ t, navLinks, home = "" }: Props) {
                 </li>
               ))}
               <li>
-                <a href={home + site.buyUrl}>{t.shop}</a>
+                <a href={`/${lang}${site.orderPath}`}>{t.shop}</a>
               </li>
             </ul>
           </nav>

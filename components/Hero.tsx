@@ -1,13 +1,13 @@
 import Image from "next/image";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import { images } from "@/lib/images";
 import { Icon } from "./Icon";
 import styles from "./Hero.module.scss";
 
-type Props = { t: Dictionary["hero"]; buy: string };
+type Props = { t: Dictionary["hero"]; buy: string; lang: Locale };
 
-export function Hero({ t, buy }: Props) {
+export function Hero({ t, buy, lang }: Props) {
   return (
     <section className="shell" id="top" aria-labelledby="hero-title">
       <div className={styles.hero}>
@@ -20,7 +20,7 @@ export function Hero({ t, buy }: Props) {
           </h1>
           <p className={styles.lead}>{t.lead}</p>
           <div className={styles.ctas}>
-            <a href={site.buyUrl} className="btn btn--primary">
+            <a href={`/${lang}${site.orderPath}`} className="btn btn--primary">
               <Icon name="cart" />
               {buy}
             </a>

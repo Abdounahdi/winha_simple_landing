@@ -15,6 +15,10 @@ import reasonGamenight from "@/public/images/reason-gamenight.jpg";
 import logo from "@/public/images/logo-512.jpg";
 import mascot from "@/public/images/mascot.png";
 import mascotTight from "@/public/images/mascot-tight.png"; // trimmed, for centering in the intro
+import productFull from "@/public/images/product-full.jpg";
+import box from "@/public/images/box.jpg";
+import tin from "@/public/images/tin.jpg";
+import cards from "@/public/images/cards.jpg";
 import mascotWondering from "@/public/images/mascot-wondering.png"; // cut out, for the symbols page
 
 export const images = {
@@ -27,4 +31,6 @@ export const images = {
   mascot,
   mascotTight,
   mascotWondering,
+  // order page gallery, same order as order.gallery.alts in the dictionaries
+  gallery: [heroProduct, productFull, ctaProduct, box, tin, cards],
 };

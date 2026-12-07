@@ -59,6 +59,9 @@ export function Header({ t, lang, subpath = "" }: Props) {
 
   const close = () => setOpen(false);
   const home = subpath ? `/${lang}` : "";
+  const orderHref = `/${lang}${site.orderPath}`;
+  // no point showing "Buy now" on the order page itself
+  const showBuy = subpath !== site.orderPath;
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${hidden && !open ? styles.hidden : ""}`}>
@@ -79,22 +82,26 @@ export function Header({ t, lang, subpath = "" }: Props) {
                 </a>
               </li>
             ))}
-            <li className={styles.menuCta}>
-              <a href={home + site.buyUrl} className="btn btn--primary" onClick={close}>
-                <Icon name="cart" />
-                {t.buy}
-              </a>
-            </li>
+            {showBuy && (
+              <li className={styles.menuCta}>
+                <a href={orderHref} className="btn btn--primary" onClick={close}>
+                  <Icon name="cart" />
+                  {t.buy}
+                </a>
+              </li>
+            )}
           </ul>
         </nav>
 
         <div className={styles.actions}>
           <LanguageSwitcher current={lang} label={t.language} className={styles.barLang} subpath={subpath} />
           <LanguageDropdown current={lang} label={t.language} className={styles.mobileLang} subpath={subpath} />
-          <a href={home + site.buyUrl} className={`btn btn--primary btn--sm ${styles.barCta}`}>
-            <Icon name="cart" />
-            {t.buy}
-          </a>
+          {showBuy && (
+            <a href={orderHref} className={`btn btn--primary btn--sm ${styles.barCta}`}>
+              <Icon name="cart" />
+              {t.buy}
+            </a>
+          )}
           <button
             type="button"
             className={styles.toggle}
