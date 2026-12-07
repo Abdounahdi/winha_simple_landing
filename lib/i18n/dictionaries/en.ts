@@ -213,6 +213,11 @@ const en = {
     privacy: "We only use your details to deliver your order.",
     errorSummary: "Some details need a look. Check the highlighted fields.",
     failed: "Something went wrong and your order wasn't placed. Please try again.",
+    soldOut: "Sorry, we just ran out of stock for that many games. Try fewer, or come back soon.",
+    freeDelivery: "Free",
+    unavailableTitle: "Back very soon",
+    unavailableText: "Winha is out of stock right now. We're restocking, check back in a few days.",
+    backHome: "Back to the home page",
     errors: {
       name: "Please enter your first and last name.",
       phone: "Enter a valid Tunisian number (8 digits).",

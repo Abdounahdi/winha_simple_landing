@@ -167,3 +167,36 @@
     padding: 32px 32px 28px;
   }
 }
+
+// shown instead of the form when the game can't be ordered
+.unavailable {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px 12px;
+  text-align: center;
+
+  img {
+    width: 140px;
+    height: auto;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-family: $font-display;
+    font-weight: 800;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: $blue-deep;
+  }
+
+  p {
+    max-width: 34ch;
+    color: rgba($navy, 0.7);
+  }
+
+  a {
+    margin-top: 8px;
+  }
+}

@@ -90,7 +90,7 @@ export function Confirmation({ order, t, lang, onAgain }: Props) {
             </div>
             <div>
               <dt>{t.delivery}</dt>
-              <dd>{money(order.deliveryFee)}</dd>
+              <dd>{order.deliveryFee === 0 ? t.freeDelivery : money(order.deliveryFee)}</dd>
             </div>
             <div className={styles.total}>
               <dt>{t.total}</dt>
