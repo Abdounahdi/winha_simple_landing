@@ -1,5 +1,8 @@
 @use "../../../styles/abstracts" as *;
 
+// rules body text
+$rule-text: clamp(1.08rem, 0.6vw + 0.9rem, 1.25rem);
+
 // The global reset only covers <ul>; ordered lists need theirs removed too.
 @mixin plain-list {
   margin: 0;
@@ -129,7 +132,7 @@
 // ─── Modes ──────────────────────────────────────────────────────────
 .board {
   @include bleed(16px);
-  @include panel($cream, $navy);
+  @include panel($cream, $blue-deep);
 
   @include up($bp-md) {
     @include bleed(48px);
@@ -151,7 +154,9 @@
 }
 
 .badge {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
   align-items: center;
   gap: 10px;
   margin-bottom: 24px;
@@ -171,6 +176,7 @@
   }
 
   @include up($bp-md) {
+    margin-inline: 0;
     margin-bottom: 32px;
   }
 }
@@ -201,8 +207,8 @@
 
 // 9:16 frame for vertical videos
 .video {
-  // phones: rules first, then the video
-  order: 2;
+  // phones: set-up, then the video, then the rest of the rules
+  order: 1;
   justify-self: center;
   width: min(100%, 320px);
   aspect-ratio: 9 / 16;
@@ -227,21 +233,39 @@
 }
 
 .rules {
-  display: grid;
-  gap: 22px;
+  // phones: let set-up / play / win sit in the mode grid so the video can go between them
+  display: contents;
+
+  > * {
+    order: 2;
+  }
+
+  > .setupBlock {
+    order: 0;
+  }
+
+  @include up($bp-md) {
+    display: grid;
+    gap: 26px;
+
+    > * {
+      order: 0;
+    }
+  }
 }
 
 .blockTitle {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-family: $font-display;
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: clamp(1.35rem, 1.6vw + 0.6rem, 1.6rem);
   color: $blue-deep;
 }
 
 .setup {
   display: grid;
-  gap: 6px;
+  gap: 8px;
+  font-size: $rule-text;
   padding-inline-start: 1.2em;
   list-style: disc;
 
@@ -253,14 +277,15 @@
 .steps {
   @include plain-list;
   display: grid;
-  gap: 14px;
+  gap: 16px;
+  font-size: $rule-text;
   counter-reset: step;
 
   li {
     position: relative;
-    min-height: 42px;
-    padding-inline-start: 56px;
-    padding-top: 6px;
+    min-height: 46px;
+    padding-inline-start: 60px;
+    padding-top: 7px;
     counter-increment: step;
 
     &::before {
@@ -270,8 +295,8 @@
       top: 0;
       display: grid;
       place-items: center;
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       border: 2.5px solid $navy;
       border-radius: 50%;
       background: $yellow;
@@ -294,7 +319,7 @@
   box-shadow: 0 4px 0 $navy;
   font-family: $font-display;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
 }
 
 .calloutIcon {
@@ -310,6 +335,7 @@
   border-radius: 24px;
   background: $navy;
   color: $white;
+  font-size: $rule-text;
 
   .blockTitle {
     margin-bottom: 4px;

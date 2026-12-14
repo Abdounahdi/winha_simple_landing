@@ -107,7 +107,7 @@ export default async function HowToPlayPage({ params }: Params) {
                   </div>
 
                   <div className={styles.rules}>
-                    <div>
+                    <div className={styles.setupBlock}>
                       <h3 className={styles.blockTitle}>{how.setup}</h3>
                       <ul className={styles.setup}>
                         {m.setup.map((s) => (
