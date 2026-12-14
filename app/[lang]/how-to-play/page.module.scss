@@ -1,5 +1,12 @@
 @use "../../../styles/abstracts" as *;
 
+// The global reset only covers <ul>; ordered lists need theirs removed too.
+@mixin plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 // ─── Head ───────────────────────────────────────────────────────────
 .head {
   position: relative;
@@ -83,6 +90,7 @@
 
 // jump links to each mode
 .jump {
+  @include plain-list;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -243,6 +251,7 @@
 }
 
 .steps {
+  @include plain-list;
   display: grid;
   gap: 14px;
   counter-reset: step;
