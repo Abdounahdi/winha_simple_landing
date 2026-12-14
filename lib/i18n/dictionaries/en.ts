@@ -65,6 +65,107 @@ const en = {
     body: "Hover or tap one to see what it's called. Stuck at the table? The full list lives on the Symbols page.",
     cta: "Browse all 57 symbols",
   },
+  howToPlay: {
+    metaTitle: "How to play Winha — 7 ways to play",
+    metaDescription: "One deck, seven games. Quick rules for every Winha mode, with a short video for each.",
+    back: "Back to home",
+    eyebrow: "How to play",
+    title: "One deck, 7 ways to play",
+    intro: "Any two cards share exactly one symbol. Spot it, shout its name — that's the whole trick. Pick a mode and play.",
+    modesNav: "Game modes",
+    mode: "Mode {n}",
+    setup: "Set-up",
+    play: "Play",
+    win: "Who wins",
+    video: "Video: how to play mode {n}",
+    modes: [
+      {
+        setup: [
+          "Give each player one card, face down.",
+          "Put the rest of the deck face up in the middle.",
+        ],
+        steps: [
+          "Everyone flips their card at the same time.",
+          "Compare your card with the card in the middle.",
+          "First to spot the shared symbol shouts its name, takes the middle card and puts it on top of their pile. A new middle card is revealed.",
+        ],
+        win: "When the deck runs out, whoever has the most cards wins.",
+      },
+      {
+        setup: [
+          "Put the whole deck face down in the middle.",
+        ],
+        steps: [
+          "Each round, flip two cards face up in the middle.",
+          "Everyone looks for the symbol the two cards share.",
+          "First to name it keeps both cards. Flip two new ones and keep going.",
+        ],
+        win: "When the deck runs out, whoever has collected the most cards wins.",
+      },
+      {
+        setup: [
+          "Deal all the cards evenly: one face-down pile per player.",
+          "Put one card face up in the middle.",
+        ],
+        steps: [
+          "Each player flips the top card of their pile.",
+          "Compare your card with the card in the middle.",
+          "First to spot the shared symbol names it and puts their card on top of the middle card. Keep playing with your next card.",
+        ],
+        win: "First to get rid of all their cards wins.",
+      },
+      {
+        setup: [
+          "Put the whole deck face down in the middle.",
+          "Sit in a circle.",
+        ],
+        steps: [
+          "Each round, every player takes a card and everyone flips them at the same time.",
+          "Look for the symbol your card shares with the card of the player on your right.",
+          "First to find it names it and takes all the cards on the table.",
+        ],
+        win: "When the deck runs out, whoever has the most cards wins.",
+      },
+      {
+        setup: [
+          "Give each player one card, face up in front of them.",
+          "Put the rest of the deck face up in the middle.",
+        ],
+        steps: [
+          "Compare the middle card with the other players' cards.",
+          "First to spot a symbol shared by the middle card and another player's card names it and puts the middle card on top of that player's card.",
+          "A new middle card is revealed.",
+        ],
+        callout: "Put the middle card on your opponent's card!",
+        win: "When the deck runs out, whoever has the fewest cards wins!",
+      },
+      {
+        setup: [
+          "Lay out nine cards face up in the middle.",
+          "Keep the rest of the deck face down.",
+        ],
+        steps: [
+          "Look for one symbol that appears on three of the cards.",
+          "First to name it takes those three cards.",
+          "Put three new cards in their place and keep going.",
+        ],
+        win: "When three or more cards are left and no three share a symbol, the last player who took three cards gets the rest. Whoever has the most cards wins.",
+      },
+      {
+        setup: [
+          "Give each player one card.",
+          "Put the rest of the deck face down in the middle.",
+        ],
+        steps: [
+          "Flip a card from the middle.",
+          "Compare the top card of your pile with the middle card.",
+          "First to spot the shared symbol names it, takes the middle card and gives all their other cards to a player of their choice, then plays on with the card they just took.",
+          "Flip a new middle card.",
+        ],
+        win: "When the middle runs out, whoever has the fewest cards wins!",
+      },
+    ],
+  },
   symbols: {
     metaTitle: "All 57 Winha symbols — names in Arabic, French & English",
     metaDescription:

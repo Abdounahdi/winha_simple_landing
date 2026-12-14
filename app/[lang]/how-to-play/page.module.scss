@@ -1,0 +1,314 @@
+@use "../../../styles/abstracts" as *;
+
+// ─── Head ───────────────────────────────────────────────────────────
+.head {
+  position: relative;
+  padding-block: 30px 36px;
+  @include bleed(20px);
+  overflow: hidden;
+  @include panel($blue);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    @include tile-pattern(0.1);
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+  }
+
+  @include up($bp-md) {
+    padding-block: 40px 52px;
+    @include bleed(56px);
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: rgba($white, 0.85);
+  transition: color 0.2s;
+  @include focus-ring;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    transition: translate 0.2s;
+
+    [dir="rtl"] & {
+      transform: scaleX(-1);
+    }
+  }
+
+  &:hover {
+    color: $yellow;
+
+    svg {
+      translate: -3px 0;
+    }
+  }
+}
+
+.eyebrow {
+  display: table;
+  margin-bottom: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: $yellow;
+  color: $navy;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 0.95rem;
+  transform: rotate(-2deg);
+}
+
+.title {
+  max-width: 18ch;
+  @include display(2.2rem, 3.8rem);
+}
+
+.intro {
+  margin-top: 16px;
+  max-width: 48ch;
+  font-size: 1.05rem;
+  color: rgba($white, 0.9);
+}
+
+// jump links to each mode
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 8px;
+  border-radius: 999px;
+  background: $white;
+  color: $navy;
+  box-shadow: 0 0 0 2px $navy, 0 4px 0 $navy;
+  font-family: $font-display;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s;
+  @include focus-ring;
+
+  [dir="rtl"] & {
+    padding: 6px 8px 6px 16px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    background: $yellow;
+  }
+}
+
+.pillPawn {
+  width: 20px;
+}
+
+// ─── Modes ──────────────────────────────────────────────────────────
+.board {
+  @include bleed(16px);
+  @include panel($cream, $navy);
+
+  @include up($bp-md) {
+    @include bleed(48px);
+  }
+}
+
+.mode {
+  padding-block: 40px;
+  border-top: 3px dashed rgba($navy, 0.2);
+  scroll-margin-top: 90px;
+
+  &:first-child {
+    border-top: 0;
+  }
+
+  @include up($bp-md) {
+    padding-block: 64px;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 6px 22px 6px 10px;
+  border: 3px solid $navy;
+  border-radius: 999px;
+  background: $white;
+  box-shadow: inset 0 -6px 0 var(--pawn);
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  text-transform: uppercase;
+  color: $blue-deep;
+
+  [dir="rtl"] & {
+    padding: 6px 10px 6px 22px;
+  }
+
+  @include up($bp-md) {
+    margin-bottom: 32px;
+  }
+}
+
+.badgePawn {
+  width: 28px;
+}
+
+// video + rules; even modes put the rules first
+.modeGrid {
+  display: grid;
+  gap: 28px;
+
+  @include up($bp-md) {
+    grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+
+    &[data-flip] {
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+
+      .video {
+        order: 2;
+      }
+    }
+  }
+}
+
+// 9:16 frame for vertical videos
+.video {
+  // phones: rules first, then the video
+  order: 2;
+  justify-self: center;
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 16;
+  border-radius: 24px;
+  overflow: hidden;
+  background: $navy;
+  box-shadow: 0 0 0 3px $navy, 0 10px 0 $navy;
+  // Safari keeps the iframe inside the rounded corners with this
+  isolation: isolate;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @include up($bp-md) {
+    order: 0;
+    width: 100%;
+  }
+}
+
+.rules {
+  display: grid;
+  gap: 22px;
+}
+
+.blockTitle {
+  margin-bottom: 10px;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: $blue-deep;
+}
+
+.setup {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 1.2em;
+  list-style: disc;
+
+  li::marker {
+    color: $red;
+  }
+}
+
+.steps {
+  display: grid;
+  gap: 14px;
+  counter-reset: step;
+
+  li {
+    position: relative;
+    min-height: 42px;
+    padding-inline-start: 56px;
+    padding-top: 6px;
+    counter-increment: step;
+
+    &::before {
+      content: counter(step);
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 2.5px solid $navy;
+      border-radius: 50%;
+      background: $yellow;
+      box-shadow: 0 3px 0 $navy;
+      font-family: $font-display;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+  }
+}
+
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border: 3px solid $navy;
+  border-radius: 999px;
+  background: $white;
+  box-shadow: 0 4px 0 $navy;
+  font-family: $font-display;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.calloutIcon {
+  flex: none;
+  width: 44px;
+}
+
+.win {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: $navy;
+  color: $white;
+
+  .blockTitle {
+    margin-bottom: 4px;
+    color: $yellow;
+  }
+}
+
+.winCrown {
+  flex: none;
+  width: 52px;
+}
