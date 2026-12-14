@@ -268,7 +268,7 @@ export function OrderForm({ t, lang, prices, maxQuantity, onPlaced }: Props) {
           </div>
           <div>
             <dt>{t.delivery}</dt>
-            <dd>{price.deliveryFee === 0 ? t.freeDelivery : money(price.deliveryFee)}</dd>
+            <dd>{price.deliveryFee === 0 ? <span className={styles.free}>{t.freeDelivery}</span> : money(price.deliveryFee)}</dd>
           </div>
           <div className={styles.totalRow}>
             <dt>{t.total}</dt>
