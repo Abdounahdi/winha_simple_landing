@@ -13,6 +13,7 @@ import reasonVariety from "@/public/images/reason-variety.jpg";
 import reasonNostalgia from "@/public/images/reason-nostalgia.jpg";
 import reasonGamenight from "@/public/images/reason-gamenight.jpg";
 import logo from "@/public/images/logo-512.jpg";
+import logoHeader from "@/public/images/logo-header.jpg"; // original design, kept for the header
 import mascot from "@/public/images/mascot.png";
 import mascotTight from "@/public/images/mascot-tight.png"; // trimmed, for centering in the intro
 import productFull from "@/public/images/product-full.jpg";
@@ -28,6 +29,7 @@ export const images = {
   steps: [stepFlip, stepSpot, stepWin],
   reasons: [reasonEasy, reasonVariety, reasonNostalgia, reasonGamenight],
   logo,
+  logoHeader,
   mascot,
   mascotTight,
   mascotWondering,
