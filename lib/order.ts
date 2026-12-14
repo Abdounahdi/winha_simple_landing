@@ -45,15 +45,18 @@ export function clampQuantity(n: number, max: number = site.maxQuantity): number
   return Math.min(Math.max(1, max), Math.max(1, Math.round(n)));
 }
 
+/** Prices have at most one decimal (e.g. 59.5): round away float noise like 179.70000000000002. */
+export const roundPrice = (n: number) => Math.round(n * 10) / 10;
+
 /** Live prices, as given by the store_info() database function. */
 export type Prices = { price: number; deliveryFee: number; freeDeliveryFrom: number | null };
 
 /** Same rule as the database: free delivery once the subtotal reaches the threshold. */
 export function pricing(quantity: number, prices: Prices) {
-  const subtotal = clampQuantity(quantity) * prices.price;
+  const subtotal = roundPrice(clampQuantity(quantity) * prices.price);
   const free = prices.freeDeliveryFrom !== null && subtotal >= prices.freeDeliveryFrom;
   const deliveryFee = free ? 0 : prices.deliveryFee;
-  return { subtotal, deliveryFee, total: subtotal + deliveryFee };
+  return { subtotal, deliveryFee, total: roundPrice(subtotal + deliveryFee) };
 }
 
 /**

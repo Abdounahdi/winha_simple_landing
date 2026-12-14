@@ -10,6 +10,7 @@ import {
   emptyOrder,
   FIELD_ORDER,
   pricing,
+  roundPrice,
   type Prices,
   validateOrder,
   type OrderDetails,
@@ -43,7 +44,7 @@ export function OrderForm({ t, lang, prices, maxQuantity, onPlaced }: Props) {
   const visibleError = (f: OrderField) => (attempted || touched.has(f) ? errors[f] : undefined);
   const hasErrors = Object.keys(errors).length > 0;
   const price = pricing(values.quantity, prices);
-  const money = (n: number) => `${n} ${t.currency}`;
+  const money = (n: number) => `${roundPrice(n)} ${t.currency}`;
   const placing = status === "placing";
 
   // Once everything is fixed after a failed attempt, the summary goes away by itself.

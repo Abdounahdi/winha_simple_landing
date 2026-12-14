@@ -37,7 +37,7 @@ export function makeFormat(lang: AdminLang, t: AdminDict) {
   return {
     locale,
     num,
-    money: (n: number) => `${num(n)} ${t.currency}`,
+    money: (n: number) => `${n.toLocaleString(lang === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 1 })} ${t.currency}`,
     gov: (id: string) => GOVERNORATE_BY_ID[id]?.[lang] ?? id,
     status: (s: OrderStatus) => t.status[s],
     shortDate,

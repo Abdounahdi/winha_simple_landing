@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { fmt, type Dictionary, type Locale } from "@/lib/i18n";
 import { GOVERNORATE_BY_ID } from "@/lib/governorates";
-import { formatPhone, type PlacedOrder } from "@/lib/order";
+import { formatPhone, roundPrice, type PlacedOrder } from "@/lib/order";
 import { tada } from "@/lib/sound";
 import styles from "./Confirmation.module.scss";
 
@@ -30,7 +30,7 @@ type Props = {
 export function Confirmation({ order, t, lang, onAgain }: Props) {
   const c = t.confirm;
   const heading = useRef<HTMLHeadingElement>(null);
-  const money = (n: number) => `${n} ${t.currency}`;
+  const money = (n: number) => `${roundPrice(n)} ${t.currency}`;
   const firstName = order.fullName.split(" ")[0];
   const place = [order.city, GOVERNORATE_BY_ID[order.governorate]?.[lang]].filter(Boolean).join(", ");
 

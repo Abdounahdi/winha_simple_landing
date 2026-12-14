@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { getProduct, saveProduct, type ProductInfo } from "@/lib/admin/data";
 import { images } from "@/lib/images";
+import { roundPrice } from "@/lib/order";
 import { site } from "@/lib/site";
 import { useT } from "./I18n";
 import { AIcon } from "./icons";
@@ -35,7 +36,7 @@ export function Product() {
 
   const dirty = !!saved && !!draft && JSON.stringify(saved) !== JSON.stringify(draft);
   const set = <K extends keyof ProductInfo>(key: K, value: ProductInfo[K]) => setDraft((d) => (d ? { ...d, [key]: value } : d));
-  const intField = (key: "price" | "stock" | "lowStockAt") => (e: React.ChangeEvent<HTMLInputElement>) => set(key, Math.max(0, Math.floor(Number(e.target.value) || 0)));
+  const intField = (key: "stock" | "lowStockAt") => (e: React.ChangeEvent<HTMLInputElement>) => set(key, Math.max(0, Math.floor(Number(e.target.value) || 0)));
 
   const save = async () => {
     if (!draft) return;
@@ -185,7 +186,7 @@ export function Product() {
               <label className={ui.field}>
                 <span>{t.product.pricePer}</span>
                 <div className={ui.affix} data-unit>
-                  <input className={ui.input} type="number" inputMode="numeric" min={0} value={draft.price} onChange={intField("price")} />
+                  <input className={ui.input} type="number" inputMode="decimal" min={0} step={0.1} value={draft.price} onChange={(e) => set("price", Math.max(0, roundPrice(Number(e.target.value) || 0)))} />
                   <b>{t.currency}</b>
                 </div>
               </label>
