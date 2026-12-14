@@ -6,7 +6,7 @@ const en = {
     title: "Winha (وينها!) — The Quick-Eye Card Game with a Tunisian Soul",
     ogTitle: "Winha — Look. Focus. Find it!",
     description:
-      "Winha (وينها!) is the fast, quick-eye card game with a Tunisian soul. Every two cards share exactly one symbol — spot it first and win the round. 57 hand-drawn symbols from Tunisian everyday life, for 2–6 players.",
+      "Winha (وينها!) is the fast, quick-eye card game with a Tunisian soul. Every two cards share exactly one symbol — spot it first and win the round. 57 hand-drawn symbols from Tunisian everyday life, for 2–8 players.",
     keywords: ["Winha", "وينها", "card game", "Tunisian board game", "family game", "party game", "symbol matching game"],
   },
   nav: {
@@ -34,8 +34,8 @@ const en = {
     label: "Game at a glance",
     items: [
       { value: "57", label: "Symbols" },
-      { value: "2–6", label: "Players" },
-      { value: "10–15", label: "Minutes" }, // [placeholder] confirm game length
+      { value: "2–8", label: "Players" },
+      { value: "5–8", label: "Minutes" },
       { value: "6+", label: "Ages" }, // [placeholder] confirm age rating
     ],
   },
@@ -83,11 +83,11 @@ const en = {
         q: "How do you play Winha?",
         a: "Each card has 8 symbols, and any two cards share exactly one. Flip a card, spot the symbol it shares with another card, call it out first, and win the card. The rulebook includes 5 mini-games to keep things fresh. [placeholder — confirm number of mini-games]",
       },
-      { q: "How many players can play?", a: "Winha is designed for 2 to 6 players, and works great with larger groups in team mode." },
-      { q: "How long does a game last?", a: "A round takes about 10–15 minutes — short enough for 'just one more'. [placeholder]" },
+      { q: "How many players can play?", a: "Winha is designed for 2 to 8 players, and works great with larger groups in team mode." },
+      { q: "How long does a game last?", a: "A game takes about 5–8 minutes — short enough for 'just one more'." },
       {
         q: "What's included in the box?",
-        a: "55 round symbol cards, a sturdy storage box, and a rulebook in Arabic, French and English. [placeholder — confirm contents]",
+        a: "55 round, water-resistant symbol cards, a sturdy storage box, and a rulebook in Arabic, French and English. [placeholder — confirm contents]",
       },
       { q: "Do I need to read Arabic to play?", a: "Not at all. Winha is fully visual — if you can see a watermelon, you can play." },
       {
@@ -109,8 +109,8 @@ const en = {
     currency: "TND",
     each: "each",
     includesTitle: "In the box",
-    includes: ["55 round symbol cards", "57 hand-drawn Tunisian symbols", "A sturdy box and storage tin", "Rules in Arabic, French and English"],
-    perks: ["Delivery to all 24 governorates", "Cash on delivery", "2–6 players · ages 6+"],
+    includes: ["55 round, water-resistant symbol cards", "57 hand-drawn Tunisian symbols", "A sturdy box and storage tin", "Rules in Arabic, French and English"],
+    perks: ["Delivery to all 24 governorates", "Cash on delivery", "2–8 players · ages 6+"],
     gallery: {
       label: "Product photos",
       show: "Show photo {n}",

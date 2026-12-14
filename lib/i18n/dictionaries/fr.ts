@@ -5,7 +5,7 @@ const fr: Dictionary = {
     title: "Winha (وينها!) — Le jeu de cartes du coup d'œil à l'âme tunisienne",
     ogTitle: "Winha — Regarde. Concentre-toi. Trouve-le !",
     description:
-      "Winha (وينها!) est un jeu de cartes rapide d'observation à l'âme tunisienne. Deux cartes ont toujours exactement un symbole en commun — repère-le le premier et remporte la manche. 57 symboles dessinés à la main, tirés du quotidien tunisien, de 2 à 6 joueurs.",
+      "Winha (وينها!) est un jeu de cartes rapide d'observation à l'âme tunisienne. Deux cartes ont toujours exactement un symbole en commun — repère-le le premier et remporte la manche. 57 symboles dessinés à la main, tirés du quotidien tunisien, de 2 à 8 joueurs.",
     keywords: ["Winha", "وينها", "jeu de cartes", "jeu de société tunisien", "jeu familial", "jeu d'ambiance", "jeu d'observation"],
   },
   nav: {
@@ -33,8 +33,8 @@ const fr: Dictionary = {
     label: "Le jeu en un coup d'œil",
     items: [
       { value: "57", label: "Symboles" },
-      { value: "2–6", label: "Joueurs" },
-      { value: "10–15", label: "Minutes" },
+      { value: "2–8", label: "Joueurs" },
+      { value: "5–8", label: "Minutes" },
       { value: "6+", label: "Ans" },
     ],
   },
@@ -82,11 +82,11 @@ const fr: Dictionary = {
         q: "Comment joue-t-on à Winha ?",
         a: "Chaque carte comporte 8 symboles, et deux cartes en ont toujours exactement un en commun. Retourne une carte, repère le symbole partagé, annonce-le le premier et gagne la carte. Le livret de règles propose 5 mini-jeux. [à confirmer — nombre de mini-jeux]",
       },
-      { q: "Combien de joueurs ?", a: "Winha se joue de 2 à 6 joueurs, et fonctionne très bien en équipes pour les grands groupes." },
-      { q: "Combien de temps dure une partie ?", a: "Une manche dure environ 10 à 15 minutes — juste assez pour dire « encore une ! ». [à confirmer]" },
+      { q: "Combien de joueurs ?", a: "Winha se joue de 2 à 8 joueurs, et fonctionne très bien en équipes pour les grands groupes." },
+      { q: "Combien de temps dure une partie ?", a: "Une partie dure environ 5 à 8 minutes — juste assez pour dire « encore une ! »." },
       {
         q: "Que contient la boîte ?",
-        a: "55 cartes rondes à symboles, une boîte de rangement solide et un livret de règles en arabe, français et anglais. [à confirmer]",
+        a: "55 cartes rondes à symboles, résistantes à l'eau, une boîte de rangement solide et un livret de règles en arabe, français et anglais. [à confirmer]",
       },
       { q: "Faut-il savoir lire l'arabe pour jouer ?", a: "Pas du tout. Winha est entièrement visuel — si tu vois une pastèque, tu peux jouer." },
       {
@@ -108,8 +108,8 @@ const fr: Dictionary = {
     currency: "DT",
     each: "l'unité",
     includesTitle: "Dans la boîte",
-    includes: ["55 cartes rondes à symboles", "57 symboles tunisiens dessinés à la main", "Une boîte solide et une boîte en métal", "Règles en arabe, français et anglais"],
-    perks: ["Livraison dans les 24 gouvernorats", "Paiement à la livraison", "2 à 6 joueurs · dès 6 ans"],
+    includes: ["55 cartes rondes résistantes à l'eau", "57 symboles tunisiens dessinés à la main", "Une boîte solide et une boîte en métal", "Règles en arabe, français et anglais"],
+    perks: ["Livraison dans les 24 gouvernorats", "Paiement à la livraison", "2 à 8 joueurs · dès 6 ans"],
     gallery: {
       label: "Photos du produit",
       show: "Afficher la photo {n}",
