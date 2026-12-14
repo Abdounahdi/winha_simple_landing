@@ -12,6 +12,7 @@ export const site = {
   orderPath: "/order",
   playUrl: "#find-the-match",
   symbolsPath: "/symboles",
+  howToPlayPath: "/how-to-play",
   email: "hello@winha.example.com", // [placeholder]
 };
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 import { images } from "@/lib/images";
+import { site } from "@/lib/site";
 import styles from "./Faq.module.scss";
 
 // Native <details> keeps every answer in the HTML (crawlable) and works without JS.
@@ -25,7 +26,7 @@ export function Faq({ t, lang }: { t: Dictionary["faq"]; lang: Locale }) {
               </summary>
               <p>{f.a}</p>
               {"link" in f && f.link && (
-                <a href={`/${lang}/how-to-play`} className={`btn btn--primary ${styles.more}`}>
+                <a href={`/${lang}${site.howToPlayPath}`} className={`btn btn--primary ${styles.more}`}>
                   {f.link}
                   <Icon name="play" />
                 </a>

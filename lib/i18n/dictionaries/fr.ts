@@ -64,6 +64,107 @@ const fr: Dictionary = {
     body: "Survole ou touche un symbole pour voir son nom. Bloqué en pleine partie ? La liste complète est sur la page Symboles.",
     cta: "Voir les 57 symboles",
   },
+  howToPlay: {
+    metaTitle: "Comment jouer à Winha — 7 façons de jouer",
+    metaDescription: "Un seul paquet, sept jeux. Les règles de chaque mode Winha, avec une courte vidéo pour chacun.",
+    back: "Retour à l'accueil",
+    eyebrow: "Comment jouer",
+    title: "Un jeu, 7 façons de jouer",
+    intro: "Deux cartes ont toujours exactement un symbole en commun. Repère-le, crie son nom — c'est tout le secret. Choisis un mode et joue.",
+    modesNav: "Modes de jeu",
+    mode: "Mode {n}",
+    setup: "Mise en place",
+    play: "Déroulement",
+    win: "Qui gagne",
+    video: "Vidéo : comment jouer au mode {n}",
+    modes: [
+      {
+        setup: [
+          "Donne une carte face cachée à chaque joueur.",
+          "Pose le reste du paquet face visible au centre.",
+        ],
+        steps: [
+          "Tout le monde retourne sa carte en même temps.",
+          "Compare ta carte avec celle du centre.",
+          "Le premier qui repère le symbole commun crie son nom, prend la carte du centre et la pose sur sa pile. Une nouvelle carte apparaît au centre.",
+        ],
+        win: "Quand le paquet est vide, celui qui a le plus de cartes gagne.",
+      },
+      {
+        setup: [
+          "Pose tout le paquet face cachée au centre.",
+        ],
+        steps: [
+          "À chaque tour, retourne deux cartes face visible au centre.",
+          "Tout le monde cherche le symbole commun aux deux cartes.",
+          "Le premier qui le nomme garde les deux cartes. Retourne-en deux nouvelles et continue.",
+        ],
+        win: "Quand le paquet est vide, celui qui a récupéré le plus de cartes gagne.",
+      },
+      {
+        setup: [
+          "Distribue toutes les cartes équitablement : une pile face cachée par joueur.",
+          "Pose une carte face visible au centre.",
+        ],
+        steps: [
+          "Chaque joueur retourne la première carte de sa pile.",
+          "Compare ta carte avec celle du centre.",
+          "Le premier qui repère le symbole commun le nomme et pose sa carte sur celle du centre. Continue avec ta carte suivante.",
+        ],
+        win: "Le premier qui se débarrasse de toutes ses cartes gagne.",
+      },
+      {
+        setup: [
+          "Pose tout le paquet face cachée au centre.",
+          "Installez-vous en cercle.",
+        ],
+        steps: [
+          "À chaque tour, chaque joueur prend une carte et tout le monde les retourne en même temps.",
+          "Cherche le symbole commun entre ta carte et celle du joueur à ta droite.",
+          "Le premier qui le trouve le nomme et ramasse toutes les cartes sur la table.",
+        ],
+        win: "Quand le paquet est vide, celui qui a le plus de cartes gagne.",
+      },
+      {
+        setup: [
+          "Donne à chaque joueur une carte face visible devant lui.",
+          "Pose le reste du paquet face visible au centre.",
+        ],
+        steps: [
+          "Compare la carte du centre avec les cartes des autres joueurs.",
+          "Le premier qui repère un symbole commun entre la carte du centre et celle d'un adversaire le nomme et pose la carte du centre sur la carte de cet adversaire.",
+          "Une nouvelle carte apparaît au centre.",
+        ],
+        callout: "Pose la carte du centre sur celle de ton adversaire !",
+        win: "Quand le paquet est vide, celui qui a le moins de cartes gagne !",
+      },
+      {
+        setup: [
+          "Étale neuf cartes face visible au centre.",
+          "Garde le reste du paquet face cachée.",
+        ],
+        steps: [
+          "Cherche un symbole présent sur trois des cartes.",
+          "Le premier qui le nomme prend ces trois cartes.",
+          "Remplace-les par trois nouvelles cartes et continue.",
+        ],
+        win: "Quand il reste trois cartes ou plus et qu'aucun symbole n'est commun à trois d'entre elles, le dernier joueur à avoir pris trois cartes ramasse le reste. Celui qui a le plus de cartes gagne.",
+      },
+      {
+        setup: [
+          "Donne une carte à chaque joueur.",
+          "Pose le reste du paquet face cachée au centre.",
+        ],
+        steps: [
+          "Retourne une carte du centre.",
+          "Compare la carte du dessus de ta pile avec celle du centre.",
+          "Le premier qui repère le symbole commun le nomme, prend la carte du centre et donne toutes ses autres cartes au joueur de son choix, puis continue avec la carte qu'il vient de prendre.",
+          "Retourne une nouvelle carte au centre.",
+        ],
+        win: "Quand le centre est vide, celui qui a le moins de cartes gagne !",
+      },
+    ],
+  },
   symbols: {
     metaTitle: "Les 57 symboles de Winha — noms en arabe, français et anglais",
     metaDescription:
