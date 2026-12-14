@@ -91,8 +91,8 @@ export function FindMatch({ t, lang }: Props) {
           ) : (
             // Before the first deal the face-down cards are a big tap target too.
             <button type="button" className={styles.deck} onClick={deal} aria-label={t.start}>
-              <Image src="/cards/back.webp" alt="" width={360} height={360} className={`${styles.back} ${styles.slotA}`} />
-              <Image src="/cards/back.webp" alt="" width={360} height={360} className={`${styles.back} ${styles.slotB}`} />
+              <Image src="/cards/card-back.webp" alt="" width={360} height={360} className={`${styles.back} ${styles.slotA}`} />
+              <Image src="/cards/card-back.webp" alt="" width={360} height={360} className={`${styles.back} ${styles.slotB}`} />
             </button>
           )}
         </div>

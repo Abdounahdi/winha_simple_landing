@@ -61,12 +61,12 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 84px;
-  height: 84px;
+  width: 94px;
+  height: 94px;
   border-radius: 50%;
   background: $red;
   color: $white;
-  line-height: 1;
+  // line-height: 1;
   rotate: 8deg;
   box-shadow: 0 0 0 3px $navy;
 
@@ -74,7 +74,7 @@
     font-family: $font-display;
     font-weight: 800;
     font-size: 1.9rem;
-    margin-bottom: -10px;
+    margin-bottom: -30px;
   }
 
   span {
@@ -128,12 +128,6 @@
   ul {
     display: grid;
     gap: 4px;
-
-    // phones: two short columns instead of one long list
-    @media (min-width: 380px) and (max-width: ($bp-md - 1px)) {
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 14px;
-    }
   }
 
   li {
@@ -141,10 +135,6 @@
     padding-inline-start: 18px;
     font-size: 0.95rem;
     line-height: 1.35;
-
-    @include down($bp-md) {
-      font-size: 0.88rem;
-    }
 
     &::before {
       content: "";
@@ -198,5 +188,13 @@
 
   a {
     margin-top: 8px;
+  }
+}
+
+// Phones: only the essentials (name, price, form); these details are desktop-only.
+.perks,
+.includes {
+  @include down($bp-md) {
+    display: none;
   }
 }

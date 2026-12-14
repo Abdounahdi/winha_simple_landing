@@ -25,7 +25,7 @@ export function Cta({ t, buy, how, lang, price }: Props) {
               <Icon name="cart" />
               {buy}
             </a>
-            <a href={site.howUrl} className="btn btn--ghost">
+            <a href={site.playUrl} className="btn btn--ghost">
               <Icon name="play" />
               {how}
             </a>

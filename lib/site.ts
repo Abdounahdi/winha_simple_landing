@@ -10,17 +10,12 @@ export const site = {
   currency: "TND",
   maxQuantity: 10,
   orderPath: "/order",
-  howUrl: "#how-to-play",
   playUrl: "#find-the-match",
   symbolsPath: "/symboles",
   email: "hello@winha.example.com", // [placeholder]
 };
 
-export const navHrefs = ["#how-to-play", "#why", "#faq", "#contact"] as const;
-
-export const trustIcons = ["flag", "eye", "box", "heart"] as const;
-
-export const reasonTones = ["yellow", "red", "sky", "cream"] as const;
+export const navHrefs = ["#find-the-match", "#faq", "#contact"] as const;
 
 export const socials = [
   { label: "Instagram", href: "#", icon: "instagram" },

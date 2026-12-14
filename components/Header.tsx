@@ -67,7 +67,7 @@ export function Header({ t, lang, subpath = "" }: Props) {
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${hidden && !open ? styles.hidden : ""}`}>
       <div className={styles.bar}>
         <a href={subpath ? `/${lang}` : "#top"} className={styles.brand} aria-label={t.home}>
-          <Image src={images.logo} alt="" width={44} height={44} className={styles.logo} priority />
+          <Image src={images.logoHeader} alt="" width={44} height={44} className={styles.logo} priority />
           <span className={styles.wordmark}>
             Winha<span lang="ar" dir="rtl">{site.arabicName}</span>
           </span>

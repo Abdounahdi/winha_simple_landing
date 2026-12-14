@@ -73,6 +73,9 @@ async function fetchOrders(db: Db, since?: number): Promise<AdminOrder[]> {
 const isRange = (r: unknown): r is Range => r === 7 || r === 30 || r === 90;
 const isStatus = (s: unknown): s is OrderStatus => (STATUSES as readonly unknown[]).includes(s);
 const whole = (n: unknown, max = 1_000_000) => (typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= max ? n : null);
+/** A price: at most one decimal. */
+const tenths = (n: unknown, max: number) =>
+  typeof n === "number" && n >= 0 && n <= max && Math.abs(n * 10 - Math.round(n * 10)) < 1e-6 ? Math.round(n * 10) / 10 : null;
 
 // ─── Dashboard ──────────────────────────────────────────────────────
 
@@ -184,8 +187,12 @@ export async function saveProduct(patch: Partial<ProductInfo>): Promise<ProductI
     if (!name || name.length > 120) throw new Error("Bad name");
     update.name = name;
   }
+  if (patch.price !== undefined) {
+    const price = tenths(patch.price, 100_000);
+    if (price === null) throw new Error("Bad price");
+    update.price = price;
+  }
   for (const [key, col, max] of [
-    ["price", "price", 100_000],
     ["stock", "stock", 1_000_000],
     ["lowStockAt", "low_stock_at", 1_000_000],
   ] as const) {

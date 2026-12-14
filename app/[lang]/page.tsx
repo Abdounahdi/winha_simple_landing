@@ -2,10 +2,7 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Stats } from "@/components/Stats";
-import { HowItWorks } from "@/components/HowItWorks";
 import { FindMatch } from "@/components/FindMatch";
-import { Trust } from "@/components/Trust";
-import { Reasons } from "@/components/Reasons";
 import { Feature } from "@/components/Feature";
 import { Faq } from "@/components/Faq";
 import { Showcase } from "@/components/Showcase";
@@ -60,13 +57,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <main className="page">
         <Hero t={t.hero} buy={t.nav.buy} lang={lang} />
         <Stats t={t.stats} />
-        <HowItWorks t={t.how} />
         <FindMatch t={t.play} lang={lang} />
-        <Trust t={t.trust} />
-        <Reasons t={t.reasons} />
         <Feature t={t.feature} />
         <Showcase t={t.showcase} lang={lang} />
-        <Faq t={t.faq} />
+        <Faq t={t.faq} lang={lang} />
         <Cta t={t.cta} buy={t.nav.buy} how={t.hero.how} lang={lang} price={store.price ? `${store.price} ${t.order.currency}` : null} />
       </main>
       <Footer t={t.footer} navLinks={t.nav.links} lang={lang} />

@@ -1,11 +1,11 @@
 import Image from "next/image";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 import { Icon } from "./Icon";
 import { images } from "@/lib/images";
 import styles from "./Faq.module.scss";
 
 // Native <details> keeps every answer in the HTML (crawlable) and works without JS.
-export function Faq({ t }: { t: Dictionary["faq"] }) {
+export function Faq({ t, lang }: { t: Dictionary["faq"]; lang: Locale }) {
   return (
     <section className="shell" id="faq" aria-labelledby="faq-title">
       <div className={styles.panel}>
@@ -24,6 +24,12 @@ export function Faq({ t }: { t: Dictionary["faq"] }) {
                 <Icon name="chevron" className={styles.chev} />
               </summary>
               <p>{f.a}</p>
+              {"link" in f && f.link && (
+                <a href={`/${lang}/how-to-play`} className={`btn btn--primary ${styles.more}`}>
+                  {f.link}
+                  <Icon name="play" />
+                </a>
+              )}
             </details>
           ))}
         </div>

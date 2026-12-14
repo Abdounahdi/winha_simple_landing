@@ -66,6 +66,13 @@
     color: rgba($white, 0.88);
   }
 
+  .more {
+    min-height: 42px;
+    margin: -4px 18px 18px;
+    padding: 0 20px;
+    font-size: 0.92rem;
+  }
+
   &[open] .chev {
     transform: rotate(180deg);
   }

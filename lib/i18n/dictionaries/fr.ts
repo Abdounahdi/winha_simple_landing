@@ -5,11 +5,11 @@ const fr: Dictionary = {
     title: "Winha (وينها!) — Le jeu de cartes du coup d'œil à l'âme tunisienne",
     ogTitle: "Winha — Regarde. Concentre-toi. Trouve-le !",
     description:
-      "Winha (وينها!) est un jeu de cartes rapide d'observation à l'âme tunisienne. Deux cartes ont toujours exactement un symbole en commun — repère-le le premier et remporte la manche. 57 symboles dessinés à la main, tirés du quotidien tunisien, de 2 à 6 joueurs.",
+      "Winha (وينها!) est un jeu de cartes rapide d'observation à l'âme tunisienne. Deux cartes ont toujours exactement un symbole en commun — repère-le le premier et remporte la manche. 57 symboles dessinés à la main, tirés du quotidien tunisien, de 2 à 8 joueurs.",
     keywords: ["Winha", "وينها", "jeu de cartes", "jeu de société tunisien", "jeu familial", "jeu d'ambiance", "jeu d'observation"],
   },
   nav: {
-    links: ["Comment jouer", "Pourquoi Winha", "FAQ", "Contact"],
+    links: ["Comment jouer", "FAQ", "Contact"],
     buy: "Acheter",
     home: "Accueil Winha",
     openMenu: "Ouvrir le menu",
@@ -33,29 +33,9 @@ const fr: Dictionary = {
     label: "Le jeu en un coup d'œil",
     items: [
       { value: "57", label: "Symboles" },
-      { value: "2–6", label: "Joueurs" },
-      { value: "10–15", label: "Minutes" },
+      { value: "2–8", label: "Joueurs" },
+      { value: "5–8", label: "Minutes" },
       { value: "6+", label: "Ans" },
-    ],
-  },
-  how: {
-    title: "Comment ça marche",
-    steps: [
-      {
-        title: "Retourne les cartes",
-        text: "Distribue une carte à chaque joueur et pose-en une face visible au centre. Tout le monde retourne en même temps.",
-        alt: "Des mains de joueurs retournant des cartes Winha autour d'une table",
-      },
-      {
-        title: "Repère le symbole",
-        text: "Deux cartes partagent toujours un seul symbole — un piment, une khomsa, un Nokia 3310. Trouve le tien avant les autres.",
-        alt: "Une loupe révélant le piment rouge commun à deux cartes Winha",
-      },
-      {
-        title: "Crie-le et gagne",
-        text: "Annonce le symbole, prends la carte et continue. Celui qui a le plus de cartes à la fin gagne !",
-        alt: "Une jeune femme riant en brandissant une carte Winha gagnante entourée d'amis",
-      },
     ],
   },
   play: {
@@ -72,35 +52,6 @@ const fr: Dictionary = {
     best: "Record",
     cardA: "Carte de gauche",
     cardB: "Carte de droite",
-  },
-  trust: {
-    title: "Adoré par les familles, les cafés et les soirées jeux partout en Tunisie",
-    items: ["Conçu et fabriqué en Tunisie", "57 symboles dessinés à la main", "[X XXX] exemplaires vendus", "[Testé par plus de 100 familles]"],
-  },
-  reasons: {
-    title: ["Quatre raisons de le sortir", "à chaque soirée jeux"],
-    items: [
-      {
-        title: "Appris en 30 secondes",
-        text: "Une seule règle : trouver le symbole commun. Rien à lire, aucune mise en place, on joue tout de suite.",
-        alt: "Une grand-mère guidant la main d'un enfant vers le symbole commun de deux cartes Winha",
-      },
-      {
-        title: "Chaque manche est différente",
-        text: "55 cartes, des millions de combinaisons. Aucune partie ne se ressemble.",
-        alt: "Des dizaines de cartes Winha disposées en spirale montrant tous les symboles",
-      },
-      {
-        title: "La nostalgie 100 % tunisienne",
-        text: "Brik, bambalouni, la vieille télé, les portes de Sidi Bou Saïd — des symboles qui font naître des histoires autour de la table.",
-        alt: "Boîte Winha à côté d'une brik, d'une pastèque et d'un Nokia 3310 devant une porte de Sidi Bou Saïd",
-      },
-      {
-        title: "Fait pour les soirées jeux",
-        text: "Parfait en famille, entre amis, au café ou pendant les soirées de Ramadan — pour tous ceux qui aiment un peu de chaos.",
-        alt: "Famille et amis riant autour d'une partie de Winha avec du thé à la menthe et des bambalouni",
-      },
-    ],
   },
   feature: {
     title: "Œil vif. Mains rapides. Fous rires.",
@@ -129,23 +80,16 @@ const fr: Dictionary = {
     items: [
       {
         q: "Comment joue-t-on à Winha ?",
-        a: "Chaque carte comporte 8 symboles, et deux cartes en ont toujours exactement un en commun. Retourne une carte, repère le symbole partagé, annonce-le le premier et gagne la carte. Le livret de règles propose 5 mini-jeux. [à confirmer — nombre de mini-jeux]",
+        a: "Chaque carte comporte 8 symboles, et deux cartes en ont toujours exactement un en commun. Retourne une carte, repère le symbole partagé, annonce-le le premier et gagne la carte. Et ce n'est qu'une façon de jouer : il y en a plusieurs autres pour renouveler chaque soirée.",
+        link: "Voir toutes les façons de jouer",
       },
-      { q: "Combien de joueurs ?", a: "Winha se joue de 2 à 6 joueurs, et fonctionne très bien en équipes pour les grands groupes." },
-      { q: "Combien de temps dure une partie ?", a: "Une manche dure environ 10 à 15 minutes — juste assez pour dire « encore une ! ». [à confirmer]" },
-      {
-        q: "Que contient la boîte ?",
-        a: "55 cartes rondes à symboles, une boîte de rangement solide et un livret de règles en arabe, français et anglais. [à confirmer]",
-      },
+      { q: "Que contient la boîte ?", a: "45 cartes rondes à symboles, résistantes à l'eau, une boîte de rangement solide et un livret de règles en arabe." },
       { q: "Faut-il savoir lire l'arabe pour jouer ?", a: "Pas du tout. Winha est entièrement visuel — si tu vois une pastèque, tu peux jouer." },
       {
-        q: "À partir de quel âge ?",
-        a: "Dès 6 ans. Les plus petits peuvent jouer avec un peu d'aide… et battent souvent les adultes. [à confirmer]",
-      },
-      {
         q: "Livrez-vous partout en Tunisie ?",
-        a: "[À compléter] Oui — nous livrons dans les 24 gouvernorats. Les détails de livraison seront ajoutés ici.",
+        a: "Oui — nous livrons dans les 24 gouvernorats. Vérifie simplement que ton nom, ton numéro et ton adresse sont bien saisis pour que le livreur puisse te joindre.",
       },
+      { q: "Combien de temps prend la livraison ?", a: "Ta commande arrive en 24 à 48 heures." },
     ],
   },
   order: {
@@ -157,8 +101,8 @@ const fr: Dictionary = {
     currency: "DT",
     each: "l'unité",
     includesTitle: "Dans la boîte",
-    includes: ["55 cartes rondes à symboles", "57 symboles tunisiens dessinés à la main", "Une boîte solide et une boîte en métal", "Règles en arabe, français et anglais"],
-    perks: ["Livraison dans les 24 gouvernorats", "Paiement à la livraison", "2 à 6 joueurs · dès 6 ans"],
+    includes: ["45 cartes rondes résistantes à l'eau", "57 symboles tunisiens dessinés à la main", "Une boîte solide et une boîte en métal", "Règles en arabe"],
+    perks: ["Livraison dans les 24 gouvernorats", "Paiement à la livraison", "2 à 8 joueurs · dès 6 ans"],
     gallery: {
       label: "Photos du produit",
       show: "Afficher la photo {n}",
