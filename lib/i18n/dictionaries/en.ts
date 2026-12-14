@@ -10,7 +10,7 @@ const en = {
     keywords: ["Winha", "وينها", "card game", "Tunisian board game", "family game", "party game", "symbol matching game"],
   },
   nav: {
-    links: ["How to Play", "Why Winha", "FAQ", "Contact"],
+    links: ["How to Play", "FAQ", "Contact"],
     buy: "Buy Now",
     home: "Winha home",
     openMenu: "Open menu",
@@ -39,26 +39,6 @@ const en = {
       { value: "6+", label: "Ages" }, // [placeholder] confirm age rating
     ],
   },
-  how: {
-    title: "How it works",
-    steps: [
-      {
-        title: "Flip the cards",
-        text: "Deal one card to every player and place one face-up in the middle. Everyone flips at the same time.",
-        alt: "Players' hands flipping round Winha cards face-up around a table",
-      },
-      {
-        title: "Spot the match",
-        text: "Any two cards share exactly one symbol — a chili, a hamsa, a Nokia 3310. Find yours before anyone else.",
-        alt: "A magnifying glass revealing the red chili shared by two Winha cards",
-      },
-      {
-        title: "Shout it & win",
-        text: "Call out the symbol, grab the card, and keep going. Most cards when the deck runs out wins!",
-        alt: "A young woman laughing and holding up a winning Winha card with friends",
-      },
-    ],
-  },
   play: {
     eyebrow: "Try it right now",
     title: "Find the match",
@@ -73,40 +53,6 @@ const en = {
     best: "Best",
     cardA: "Left card",
     cardB: "Right card",
-  },
-  trust: {
-    title: "Loved by families, cafés & game nights across Tunisia",
-    items: [
-      "Designed & Made in Tunisia",
-      "57 Hand-Drawn Symbols",
-      "[X,XXX] Copies Sold", // [placeholder]
-      "[Playtested by 100+ Families]", // [placeholder]
-    ],
-  },
-  reasons: {
-    title: ["Four reasons it hits the table", "every game night"],
-    items: [
-      {
-        title: "Learn it in 30 seconds",
-        text: "One rule: find the matching symbol. No reading, no setup, straight into the action.",
-        alt: "A grandparent guiding a child's hand to the matching symbol on two Winha cards",
-      },
-      {
-        title: "Every round is different",
-        text: "55 cards, millions of match-ups. No two games ever play out the same way.",
-        alt: "Dozens of Winha cards laid out in a spiral showing all the different symbols",
-      },
-      {
-        title: "Pure Tunisian nostalgia",
-        text: "Brik, bambalouni, the old TV, Sidi Bou Said doors — symbols that spark stories around the table.",
-        alt: "Winha box beside brik, watermelon and a Nokia 3310 in front of a Sidi Bou Said door",
-      },
-      {
-        title: "Built for game night",
-        text: "Perfect for families, friends, cafés and Ramadan soirées — anyone who loves a bit of chaos.",
-        alt: "Family and friends laughing around a Winha game with mint tea and bambalouni",
-      },
-    ],
   },
   feature: {
     title: "Sharp eyes. Fast hands. Loud laughs.",

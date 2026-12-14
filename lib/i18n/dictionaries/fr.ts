@@ -9,7 +9,7 @@ const fr: Dictionary = {
     keywords: ["Winha", "وينها", "jeu de cartes", "jeu de société tunisien", "jeu familial", "jeu d'ambiance", "jeu d'observation"],
   },
   nav: {
-    links: ["Comment jouer", "Pourquoi Winha", "FAQ", "Contact"],
+    links: ["Comment jouer", "FAQ", "Contact"],
     buy: "Acheter",
     home: "Accueil Winha",
     openMenu: "Ouvrir le menu",
@@ -38,26 +38,6 @@ const fr: Dictionary = {
       { value: "6+", label: "Ans" },
     ],
   },
-  how: {
-    title: "Comment ça marche",
-    steps: [
-      {
-        title: "Retourne les cartes",
-        text: "Distribue une carte à chaque joueur et pose-en une face visible au centre. Tout le monde retourne en même temps.",
-        alt: "Des mains de joueurs retournant des cartes Winha autour d'une table",
-      },
-      {
-        title: "Repère le symbole",
-        text: "Deux cartes partagent toujours un seul symbole — un piment, une khomsa, un Nokia 3310. Trouve le tien avant les autres.",
-        alt: "Une loupe révélant le piment rouge commun à deux cartes Winha",
-      },
-      {
-        title: "Crie-le et gagne",
-        text: "Annonce le symbole, prends la carte et continue. Celui qui a le plus de cartes à la fin gagne !",
-        alt: "Une jeune femme riant en brandissant une carte Winha gagnante entourée d'amis",
-      },
-    ],
-  },
   play: {
     eyebrow: "Essaie tout de suite",
     title: "Trouve le symbole commun",
@@ -72,35 +52,6 @@ const fr: Dictionary = {
     best: "Record",
     cardA: "Carte de gauche",
     cardB: "Carte de droite",
-  },
-  trust: {
-    title: "Adoré par les familles, les cafés et les soirées jeux partout en Tunisie",
-    items: ["Conçu et fabriqué en Tunisie", "57 symboles dessinés à la main", "[X XXX] exemplaires vendus", "[Testé par plus de 100 familles]"],
-  },
-  reasons: {
-    title: ["Quatre raisons de le sortir", "à chaque soirée jeux"],
-    items: [
-      {
-        title: "Appris en 30 secondes",
-        text: "Une seule règle : trouver le symbole commun. Rien à lire, aucune mise en place, on joue tout de suite.",
-        alt: "Une grand-mère guidant la main d'un enfant vers le symbole commun de deux cartes Winha",
-      },
-      {
-        title: "Chaque manche est différente",
-        text: "55 cartes, des millions de combinaisons. Aucune partie ne se ressemble.",
-        alt: "Des dizaines de cartes Winha disposées en spirale montrant tous les symboles",
-      },
-      {
-        title: "La nostalgie 100 % tunisienne",
-        text: "Brik, bambalouni, la vieille télé, les portes de Sidi Bou Saïd — des symboles qui font naître des histoires autour de la table.",
-        alt: "Boîte Winha à côté d'une brik, d'une pastèque et d'un Nokia 3310 devant une porte de Sidi Bou Saïd",
-      },
-      {
-        title: "Fait pour les soirées jeux",
-        text: "Parfait en famille, entre amis, au café ou pendant les soirées de Ramadan — pour tous ceux qui aiment un peu de chaos.",
-        alt: "Famille et amis riant autour d'une partie de Winha avec du thé à la menthe et des bambalouni",
-      },
-    ],
   },
   feature: {
     title: "Œil vif. Mains rapides. Fous rires.",
