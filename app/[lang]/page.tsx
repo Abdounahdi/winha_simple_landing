@@ -60,7 +60,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <FindMatch t={t.play} lang={lang} />
         <Feature t={t.feature} />
         <Showcase t={t.showcase} lang={lang} />
-        <Faq t={t.faq} />
+        <Faq t={t.faq} lang={lang} />
         <Cta t={t.cta} buy={t.nav.buy} how={t.hero.how} lang={lang} price={store.price ? `${store.price} ${t.order.currency}` : null} />
       </main>
       <Footer t={t.footer} navLinks={t.nav.links} lang={lang} />

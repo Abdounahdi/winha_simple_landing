@@ -80,23 +80,16 @@ const fr: Dictionary = {
     items: [
       {
         q: "Comment joue-t-on à Winha ?",
-        a: "Chaque carte comporte 8 symboles, et deux cartes en ont toujours exactement un en commun. Retourne une carte, repère le symbole partagé, annonce-le le premier et gagne la carte. Le livret de règles propose 5 mini-jeux. [à confirmer — nombre de mini-jeux]",
+        a: "Chaque carte comporte 8 symboles, et deux cartes en ont toujours exactement un en commun. Retourne une carte, repère le symbole partagé, annonce-le le premier et gagne la carte. Et ce n'est qu'une façon de jouer : il y en a plusieurs autres pour renouveler chaque soirée.",
+        link: "Voir toutes les façons de jouer",
       },
-      { q: "Combien de joueurs ?", a: "Winha se joue de 2 à 8 joueurs, et fonctionne très bien en équipes pour les grands groupes." },
-      { q: "Combien de temps dure une partie ?", a: "Une partie dure environ 5 à 8 minutes — juste assez pour dire « encore une ! »." },
-      {
-        q: "Que contient la boîte ?",
-        a: "55 cartes rondes à symboles, résistantes à l'eau, une boîte de rangement solide et un livret de règles en arabe, français et anglais. [à confirmer]",
-      },
+      { q: "Que contient la boîte ?", a: "45 cartes rondes à symboles, résistantes à l'eau, une boîte de rangement solide et un livret de règles en arabe." },
       { q: "Faut-il savoir lire l'arabe pour jouer ?", a: "Pas du tout. Winha est entièrement visuel — si tu vois une pastèque, tu peux jouer." },
       {
-        q: "À partir de quel âge ?",
-        a: "Dès 6 ans. Les plus petits peuvent jouer avec un peu d'aide… et battent souvent les adultes. [à confirmer]",
-      },
-      {
         q: "Livrez-vous partout en Tunisie ?",
-        a: "[À compléter] Oui — nous livrons dans les 24 gouvernorats. Les détails de livraison seront ajoutés ici.",
+        a: "Oui — nous livrons dans les 24 gouvernorats. Vérifie simplement que ton nom, ton numéro et ton adresse sont bien saisis pour que le livreur puisse te joindre.",
       },
+      { q: "Combien de temps prend la livraison ?", a: "Ta commande arrive en 24 à 48 heures." },
     ],
   },
   order: {
@@ -108,7 +101,7 @@ const fr: Dictionary = {
     currency: "DT",
     each: "l'unité",
     includesTitle: "Dans la boîte",
-    includes: ["55 cartes rondes résistantes à l'eau", "57 symboles tunisiens dessinés à la main", "Une boîte solide et une boîte en métal", "Règles en arabe, français et anglais"],
+    includes: ["45 cartes rondes résistantes à l'eau", "57 symboles tunisiens dessinés à la main", "Une boîte solide et une boîte en métal", "Règles en arabe"],
     perks: ["Livraison dans les 24 gouvernorats", "Paiement à la livraison", "2 à 8 joueurs · dès 6 ans"],
     gallery: {
       label: "Photos du produit",

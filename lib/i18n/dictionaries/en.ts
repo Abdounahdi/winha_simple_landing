@@ -81,23 +81,16 @@ const en = {
     items: [
       {
         q: "How do you play Winha?",
-        a: "Each card has 8 symbols, and any two cards share exactly one. Flip a card, spot the symbol it shares with another card, call it out first, and win the card. The rulebook includes 5 mini-games to keep things fresh. [placeholder — confirm number of mini-games]",
+        a: "Each card has 8 symbols, and any two cards share exactly one. Flip a card, spot the symbol it shares with another card, call it out first, and win the card. And that's just one way to play: there are several more to keep every game night fresh.",
+        link: "See all the ways to play",
       },
-      { q: "How many players can play?", a: "Winha is designed for 2 to 8 players, and works great with larger groups in team mode." },
-      { q: "How long does a game last?", a: "A game takes about 5–8 minutes — short enough for 'just one more'." },
-      {
-        q: "What's included in the box?",
-        a: "55 round, water-resistant symbol cards, a sturdy storage box, and a rulebook in Arabic, French and English. [placeholder — confirm contents]",
-      },
+      { q: "What's included in the box?", a: "45 round, water-resistant symbol cards, a sturdy storage box, and a rulebook in Arabic." },
       { q: "Do I need to read Arabic to play?", a: "Not at all. Winha is fully visual — if you can see a watermelon, you can play." },
       {
-        q: "What age is Winha recommended for?",
-        a: "Ages 6 and up. Younger kids can play with a little help, and they often beat the adults. [placeholder]",
-      },
-      {
         q: "Do you deliver across Tunisia?",
-        a: "[Placeholder] Yes — we deliver to all 24 governorates. Shipping details will be added here.",
+        a: "Yes — we deliver to all 24 governorates. Just make sure your name, phone number and address are entered correctly so the courier can reach you.",
       },
+      { q: "How long does delivery take?", a: "Your order arrives within 24 to 48 hours." },
     ],
   },
   order: {
@@ -109,7 +102,7 @@ const en = {
     currency: "TND",
     each: "each",
     includesTitle: "In the box",
-    includes: ["55 round, water-resistant symbol cards", "57 hand-drawn Tunisian symbols", "A sturdy box and storage tin", "Rules in Arabic, French and English"],
+    includes: ["45 round, water-resistant symbol cards", "57 hand-drawn Tunisian symbols", "A sturdy box and storage tin", "Rules in Arabic"],
     perks: ["Delivery to all 24 governorates", "Cash on delivery", "2–8 players · ages 6+"],
     gallery: {
       label: "Product photos",
