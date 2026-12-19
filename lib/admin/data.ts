@@ -5,7 +5,7 @@ import * as actions from "./actions";
 import * as demo from "./demo";
 
 export * from "./types";
-import type { AdminOrder, OrderStatus, ProductInfo, Range, StoreSettings } from "./types";
+import type { AdminOrder, OrderStatus, ProductInfo, Range, StoreSettings, TextChange } from "./types";
 
 // Lets the shell (sidebar badge) react when orders change.
 const listeners = new Set<() => void>();
@@ -41,6 +41,8 @@ export const saveProduct = (patch: Partial<ProductInfo>) => source().saveProduct
 export const getSettings = () => source().getSettings();
 export const saveSettings = (patch: Partial<StoreSettings>) => source().saveSettings(patch);
 export const getNewOrdersCount = () => source().getNewOrdersCount();
+export const getTextEdits = () => source().getTextEdits();
+export const saveTextEdits = (changes: TextChange[]) => source().saveTextEdits(changes);
 
 export async function updateOrderStatus(id: string, status: OrderStatus): Promise<AdminOrder> {
   const order = await source().updateOrderStatus(id, status);

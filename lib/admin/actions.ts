@@ -6,7 +6,9 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "./auth";
 import { buildDashboard, dayStart } from "./stats";
-import { STATUSES, type AdminOrder, type Customer, type Dashboard, type OrderStatus, type ProductInfo, type Range, type StoreSettings } from "./types";
+import { defaultDictionaries, isLocale } from "@/lib/i18n";
+import { flatten } from "@/lib/i18n/texts";
+import { STATUSES, type AdminOrder, type Customer, type Dashboard, type OrderStatus, type ProductInfo, type Range, type StoreSettings, type TextChange, type TextEdits } from "./types";
 
 type Db = Awaited<ReturnType<typeof requireAdmin>>;
 
@@ -275,4 +277,53 @@ export async function saveSettings(patch: Partial<StoreSettings>): Promise<Store
   if (error) fail("save settings", error);
   revalidatePath("/", "layout"); // delivery fee shows on the site
   return toSettings(data);
+}
+
+// ─── Translations (site texts) ──────────────────────────────────────
+
+export async function getTextEdits(): Promise<TextEdits> {
+  const db = await requireAdmin();
+  const out: TextEdits = { en: {}, fr: {}, ar: {} };
+  const PAGE = 1000;
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await db.from("translations").select("lang, key, value").order("lang").order("key").range(from, from + PAGE - 1);
+    if (error) fail("load translations", error);
+    for (const r of data) if (isLocale(r.lang)) out[r.lang][r.key] = r.value;
+    if (data.length < PAGE) return out;
+  }
+}
+
+export async function saveTextEdits(changes: TextChange[]): Promise<TextEdits> {
+  if (!Array.isArray(changes) || changes.length > 5000) throw new Error("Bad request");
+  const db = await requireAdmin();
+  const upserts: { lang: string; key: string; value: string; updated_at: string }[] = [];
+  const resets: Record<string, string[]> = { en: [], fr: [], ar: [] };
+  const now = new Date().toISOString();
+  const defaults = { en: flatten(defaultDictionaries.en), fr: flatten(defaultDictionaries.fr), ar: flatten(defaultDictionaries.ar) };
+
+  for (const c of changes) {
+    if (!c || typeof c.lang !== "string" || !isLocale(c.lang) || typeof c.key !== "string") throw new Error("Bad request");
+    const original = Object.hasOwn(defaults[c.lang], c.key) ? defaults[c.lang][c.key] : undefined;
+    if (original === undefined) throw new Error(`Unknown text ${c.key}`);
+    // back to the default text: nothing to store
+    if (c.value === null || c.value === original) {
+      resets[c.lang].push(c.key);
+      continue;
+    }
+    if (typeof c.value !== "string" || c.value.length > 5000) throw new Error(`Bad text ${c.key}`);
+    if (!c.value.trim()) throw new Error(`Empty text ${c.key}`);
+    upserts.push({ lang: c.lang, key: c.key, value: c.value, updated_at: now });
+  }
+
+  if (upserts.length) {
+    const { error } = await db.from("translations").upsert(upserts);
+    if (error) fail("save translations", error);
+  }
+  for (const [lang, keys] of Object.entries(resets)) {
+    if (!keys.length) continue;
+    const { error } = await db.from("translations").delete().eq("lang", lang).in("key", keys);
+    if (error) fail("reset translations", error);
+  }
+  revalidatePath("/", "layout"); // every page of the site shows the new texts
+  return getTextEdits();
 }

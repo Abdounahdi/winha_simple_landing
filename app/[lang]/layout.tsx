@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Baloo_Bhaijaan_2, Rubik } from "next/font/google";
-import { getDictionary, isLocale, localeMeta, locales } from "@/lib/i18n";
+import { isLocale, localeMeta, locales } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n/server";
 import { site } from "@/lib/site";
 import "@/styles/globals.scss";
 
@@ -34,7 +35,7 @@ type Params = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const t = getDictionary(lang).meta;
+  const t = (await getDictionary(lang)).meta;
 
   return {
     metadataBase: new URL(site.url),

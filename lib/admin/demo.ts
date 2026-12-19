@@ -4,7 +4,7 @@
 
 import { GOVERNORATES, GOVERNORATE_BY_ID } from "../governorates";
 import { buildDashboard, dayStart } from "./stats";
-import type { AdminOrder, Customer, Dashboard, OrderStatus, ProductInfo, Range, StoreSettings } from "./types";
+import type { AdminOrder, Customer, Dashboard, OrderStatus, ProductInfo, Range, StoreSettings, TextChange, TextEdits } from "./types";
 import { STATUSES } from "./types";
 
 const DEMO_PRICE = 49;
@@ -221,4 +221,23 @@ export async function saveSettings(patch: Partial<StoreSettings>): Promise<Store
   await wait(500);
   Object.assign(db().settings, patch);
   return { ...db().settings };
+}
+
+// Site texts: demo edits stay in this tab and never reach the site.
+const texts: TextEdits = { en: {}, fr: {}, ar: {} };
+const copyTexts = (): TextEdits => ({ en: { ...texts.en }, fr: { ...texts.fr }, ar: { ...texts.ar } });
+
+export async function getTextEdits(): Promise<TextEdits> {
+  await latency();
+  return copyTexts();
+}
+
+/** Here a change equal to the default is sent as null by the UI, so null is the only reset. */
+export async function saveTextEdits(changes: TextChange[]): Promise<TextEdits> {
+  await wait(500);
+  for (const c of changes) {
+    if (c.value === null) delete texts[c.lang][c.key];
+    else texts[c.lang][c.key] = c.value;
+  }
+  return copyTexts();
 }

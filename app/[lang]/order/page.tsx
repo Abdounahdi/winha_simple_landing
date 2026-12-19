@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { OrderExperience } from "@/components/order/OrderExperience";
-import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n/server";
 import { site } from "@/lib/site";
 import { getStoreInfo } from "@/lib/supabase/public";
 
@@ -15,7 +16,7 @@ type Params = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const t = getDictionary(lang).order;
+  const t = (await getDictionary(lang)).order;
   const path = site.orderPath;
 
   return {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function OrderPage({ params }: Params) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const t = getDictionary(lang);
+  const t = await getDictionary(lang);
   const store = await getStoreInfo();
 
   return (
