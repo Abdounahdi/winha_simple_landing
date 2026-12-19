@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Crown, Gift, Pawn } from "@/components/how/icons";
-import { fmt, getDictionary, isLocale, locales } from "@/lib/i18n";
+import { fmt, isLocale, locales } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n/server";
 import { MODES } from "@/lib/modes";
 import { site } from "@/lib/site";
 import styles from "./page.module.scss";
@@ -15,7 +16,7 @@ type Params = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const t = getDictionary(lang).howToPlay;
+  const t = (await getDictionary(lang)).howToPlay;
   const path = site.howToPlayPath;
 
   return {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function HowToPlayPage({ params }: Params) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const t = getDictionary(lang);
+  const t = await getDictionary(lang);
   const how = t.howToPlay;
   const modes = how.modes.map((m, i) => ({ ...m, ...MODES[i], n: i + 1, id: `mode-${i + 1}` }));
 

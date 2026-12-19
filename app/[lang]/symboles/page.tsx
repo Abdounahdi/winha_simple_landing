@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SymbolGrid } from "@/components/SymbolGrid";
-import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { isLocale, locales } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n/server";
 import { images } from "@/lib/images";
 import { site } from "@/lib/site";
 import { SYMBOLS } from "@/lib/symbols";
@@ -16,7 +17,7 @@ type Params = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const t = getDictionary(lang).symbols;
+  const t = (await getDictionary(lang)).symbols;
   const path = site.symbolsPath;
 
   return {
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function SymbolsPage({ params }: Params) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const t = getDictionary(lang);
+  const t = await getDictionary(lang);
 
   const jsonLd = {
     "@context": "https://schema.org",

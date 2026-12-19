@@ -9,7 +9,8 @@ import { Showcase } from "@/components/Showcase";
 import { Cta } from "@/components/Cta";
 import { Footer } from "@/components/Footer";
 import { Intro } from "@/components/Intro";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { isLocale } from "@/lib/i18n";
+import { getDictionary } from "@/lib/i18n/server";
 import { site } from "@/lib/site";
 import { getStoreInfo } from "@/lib/supabase/public";
 
@@ -19,7 +20,7 @@ export const revalidate = 60;
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const t = getDictionary(lang);
+  const t = await getDictionary(lang);
   const store = await getStoreInfo();
 
   // Structured data so search engines can show rich results (product + FAQ), per language.

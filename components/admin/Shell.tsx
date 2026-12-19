@@ -14,11 +14,12 @@ import { AIcon, type AdminIconName } from "./icons";
 import { ToastProvider } from "./Toast";
 import styles from "./Shell.module.scss";
 
-const NAV: { href: string; key: "dashboard" | "orders" | "customers" | "product" | "settings"; icon: AdminIconName }[] = [
+const NAV: { href: string; key: "dashboard" | "orders" | "customers" | "product" | "translations" | "settings"; icon: AdminIconName }[] = [
   { href: "/admin", key: "dashboard", icon: "dashboard" },
   { href: "/admin/orders", key: "orders", icon: "orders" },
   { href: "/admin/customers", key: "customers", icon: "customers" },
   { href: "/admin/product", key: "product", icon: "product" },
+  { href: "/admin/translations", key: "translations", icon: "translate" },
   { href: "/admin/settings", key: "settings", icon: "settings" },
 ];
 
